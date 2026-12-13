@@ -1,0 +1,678 @@
+[
+  {
+    "id": "S744591",
+    "demografia": {
+      "edad": 69,
+      "sexo": "F",
+      "ocupacion": null,
+      "ruralidad": "urbano",
+      "municipio": "Ibagué"
+    },
+    "motivo": "Dolor y rigidez en MCF de la mano derecha",
+    "evolucion": {
+      "semanas": null,
+      "inicio": "subagudo",
+      "curso": "episodico",
+      "rigidez_matutina_min": null,
+      "observaciones": "Cada crisis dura entre 24 y 72 horas y cede por completo, con intervalos asintomáticos"
+    },
+    "articulaciones": [
+      {
+        "sitio": "MCF",
+        "dedo": null,
+        "lado": "der",
+        "dolor": true,
+        "dolor_temporalidad": "episodica",
+        "hinchazon_referida": true,
+        "sinovitis_objetiva": false,
+        "observaciones": "Hinchazón que fluctúa durante la semana, con mayor molestia al final de la jornada"
+      }
+    ],
+    "sintomas": {
+      "fiebre": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "ojo_rojo": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "diarrea": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "fatiga": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      }
+    },
+    "antecedentes": {
+      "enfermedades": [],
+      "familiares": [],
+      "gineco": "G2P2, menopausia a los 50 años",
+      "toxicos": {
+        "tabaco": {
+          "actual": false,
+          "exfumador": true,
+          "sin_tabaco_desde_anios": 5,
+          "tiempo_fumando_anios": null,
+          "observaciones": null
+        },
+        "alcohol": {
+          "actual": null,
+          "frecuencia": null,
+          "observaciones": null
+        },
+        "otras_sustancias": []
+      },
+      "alergias": [],
+      "cirugias": [],
+      "exposiciones": [
+        {
+          "agente": "humo de leña",
+          "duracion_anios": null,
+          "temporalidad": "previa",
+          "observaciones": null
+        }
+      ],
+      "observaciones": "No conoce antecedentes reumatológicos familiares Niega alergias medicamentosas conocidas"
+    },
+    "medicacion": [
+      {
+        "farmaco": "acetaminofén",
+        "via": "oral",
+        "dosis_mg": 500,
+        "frecuencia": "cada 8 horas",
+        "estado": "actual",
+        "observaciones": "Máximo 3 g al dia durante cinco dias"
+      }
+    ],
+    "signos": {
+      "pa_sis": 129,
+      "pa_dia": 80,
+      "fc": 70,
+      "peso_kg": 76.3,
+      "talla_cm": 168,
+      "observaciones": null
+    },
+    "laboratorio": {
+      "vsg_mm_h": 54,
+      "pcr": "no reactiva",
+      "fr": "negativo",
+      "anti_ccp_u_ml": 3,
+      "hb_g_dl": 11.6,
+      "creatinina_mg_dl": 0.84,
+      "tfg": 75,
+      "fecha": null,
+      "observaciones": null
+    },
+    "impresion": [
+      {
+        "texto": "Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de MCF de la mano derecha.",
+        "orden": 1,
+        "certeza": "sospechada",
+        "observaciones": null
+      },
+      {
+        "texto": "Artralgias de características mixtas.",
+        "orden": 2,
+        "certeza": "posible",
+        "observaciones": null
+      }
+    ],
+    "plan": {
+      "medicamentos": [],
+      "estudios": [
+        "ecografía Doppler",
+        "radiografías de las articulaciones comprometidas"
+      ],
+      "derivaciones": [
+        "valoración prioritaria por Reumatología"
+      ],
+      "control_semanas": 3,
+      "observaciones": null
+    },
+    "texto_original": "{\"hallazgos\": \"MOTIVO DE CONSULTA\\nDolor y rigidez en MCF de la mano derecha.\\nENFERMEDAD ACTUAL\\nPaciente de 69 años, mujer, artesana, residente en Ibague, remitida por medicina general por episodios de inicio subito en MCF de la mano derecha. Cada crisis dura entre 24 y 72 horas y cede por completo, con intervalos asintomaticos; durante el episodio refiere calor y limitacion transitoria.  No nota rigidez persistente entre los eventos. Describe hinchazon que fluctua durante la semana, con mayor molestia al final de la jornada. No refiere despertares nocturnos relacionados con el dolor. Revision por sistemas: Sin perdida ponderal importante, lesiones en piel o cambios visuales; niega cefalea nueva.\\nANTECEDENTES\\nAP: Niega enfermedades cronicas conocidas.\\nFarmacologicos: No usa medicamentos de forma permanente.\\nQx: Niega procedimientos quirurgicos.\\nAGO: G2P2, menopausia a los 50 años; niega sangrado posterior.\\nToxicos: Dejo de fumar hace cinco años.\\nAlergias: Niega alergias medicamentosas conocidas.\\nAF: No conoce antecedentes reumatologicos familiares.\\nExposiciones: Exposicion a humo de leña durante varios años en la infancia.\\nPARACLINICOS (traidos)\\nVSG 54 mm/h, PCR no reactiva, FR negativo (11 UI/mL), anti-CCP negativo (3,0 U/mL). Hb 11,6 g/dL, leucocitos 5.850/mm³, creatinina 0,84 mg/dL, TFG 75 mL/min/1,73m², parcial de orina sin proteinuria ni hematuria, ALT 29 U/L.\\nEXAMEN FISICO\\nPA 129/80 mmHg, FC 70 lpm, peso 76,3 kg, talla 168 cm. Consulta fuera de crisis: no hay aumento de volumen ni calor en MCF de la mano derecha; movilidad completa al examen de hoy.\", \"analisis\": \"IMPRESION DIAGNOSTICA\\n1. Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de MCF de la mano derecha.\\n2. Artralgias de caracteristicas mixtas.\\nANALISIS\\nLa rigidez, la distribucion clinica y los hallazgos de MCF de la mano derecha favorecen un proceso inflamatorio. La serologia y los reactantes respaldan la necesidad de valoracion especializada, sin definir el diagnostico de manera aislada.\\nPLAN\\n- Se solicita valoracion prioritaria por Reumatologia para definir necesidad de FAME y establecer actividad basal.\\n- Ordeno ecografia Doppler y radiografias de las articulaciones comprometidas.\\n- Acetaminofen 500 mg via oral cada 8 horas si dolor, maximo 3 g al dia durante cinco dias.\\n- Control en tres semanas con resultados; consultar antes si presenta fiebre o aumento rapido del derrame.\", \"_meta\": {\"formato\": \"F2\", \"tipo\": \"T1\", \"patron\": \"pal\", \"semilla\": \"perfil:77\"}}",
+    "_meta": {
+      "fuente": "json",
+      "metodo_extraccion": "json",
+      "registro": 0,
+      "modelo_llm": "llama3.1:8b",
+      "fecha_proceso": "2026-12-11T20:18:22"
+    },
+    "etiqueta": "AR"
+  },
+  {
+    "id": "S744591",
+    "demografia": {
+      "edad": 46,
+      "sexo": "F",
+      "ocupacion": null,
+      "ruralidad": "urbano",
+      "municipio": "Pasto"
+    },
+    "motivo": "Dolor y rigidez en carpo izquierdo",
+    "evolucion": {
+      "semanas": null,
+      "inicio": "agudo",
+      "curso": "episodico",
+      "rigidez_matutina_min": null,
+      "observaciones": "Cada crisis dura entre 24 y 72 horas y cede por completo, con intervalos asintomáticos"
+    },
+    "articulaciones": [
+      {
+        "sitio": "muñeca",
+        "dedo": null,
+        "lado": "izq",
+        "dolor": true,
+        "dolor_temporalidad": "episodica",
+        "hinchazon_referida": true,
+        "sinovitis_objetiva": false,
+        "observaciones": "Hinchazón que fluctúa durante la semana, con mayor molestia al final de la jornada"
+      }
+    ],
+    "sintomas": {
+      "fiebre": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "ojo_rojo": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "diarrea": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "fatiga": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      }
+    },
+    "antecedentes": {
+      "enfermedades": [
+        {
+          "nombre": "Hipertensión arterial",
+          "estado": "activa",
+          "observaciones": null
+        }
+      ],
+      "familiares": [
+        {
+          "parentesco": null,
+          "enfermedad": "Diabetes tipo 2",
+          "observaciones": null
+        }
+      ],
+      "gineco": null,
+      "toxicos": {
+        "tabaco": {
+          "actual": false,
+          "exfumador": true,
+          "sin_tabaco_desde_anios": null,
+          "tiempo_fumando_anios": null,
+          "observaciones": null
+        },
+        "alcohol": {
+          "actual": false,
+          "frecuencia": null,
+          "observaciones": null
+        },
+        "otras_sustancias": []
+      },
+      "alergias": [],
+      "cirugias": [
+        {
+          "procedimiento": "Cesárea",
+          "hace_anios": 16,
+          "observaciones": null
+        }
+      ],
+      "exposiciones": [
+        {
+          "agente": "Nódulo subcutáneo pequeño en superficie extensora del codo",
+          "duracion_anios": null,
+          "temporalidad": null,
+          "observaciones": null
+        }
+      ],
+      "observaciones": null
+    },
+    "medicacion": [
+      {
+        "farmaco": "Losartán",
+        "via": "oral",
+        "dosis_mg": 50,
+        "frecuencia": "cada día",
+        "estado": "actual",
+        "observaciones": null
+      }
+    ],
+    "signos": {
+      "pa_sis": 120,
+      "pa_dia": 84,
+      "fc": 83,
+      "peso_kg": 88.4,
+      "talla_cm": 174,
+      "observaciones": null
+    },
+    "laboratorio": {
+      "vsg_mm_h": 25,
+      "pcr": "no reactiva",
+      "fr": "negativo",
+      "anti_ccp_u_ml": 14,
+      "hb_g_dl": 12.3,
+      "creatinina_mg_dl": 0.58,
+      "tfg": 113,
+      "fecha": null,
+      "observaciones": null
+    },
+    "impresion": [
+      {
+        "texto": "Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de carpo izquierdo.",
+        "orden": 1,
+        "certeza": "sospechada",
+        "observaciones": null
+      },
+      {
+        "texto": "Artralgias de características mixtas.",
+        "orden": 2,
+        "certeza": "posible",
+        "observaciones": null
+      }
+    ],
+    "plan": {
+      "medicamentos": [
+        {
+          "farmaco": "Acetaminofén",
+          "via": "oral",
+          "dosis_mg": 500,
+          "frecuencia_h": 8,
+          "dias": 5,
+          "si_se_requiere": true,
+          "dosis_maxima_diaria_mg": 3000,
+          "observaciones": null
+        }
+      ],
+      "estudios": [
+        "Ecografía Doppler",
+        "Radiografías de las articulaciones comprometidas"
+      ],
+      "derivaciones": [],
+      "control_semanas": 3,
+      "observaciones": null
+    },
+    "texto_original": "{\"hallazgos\": \"MOTIVO DE CONSULTA\\nDolor y rigidez en carpo izquierdo.\\nENFERMEDAD ACTUAL\\nPaciente de 46 años, mujer, secretaria, residente en Pasto, remitida por medicina general por episodios de inicio súbito en carpo izquierdo. Cada crisis dura entre 24 y 72 horas y cede por completo, con intervalos asintomáticos; durante el episodio refiere calor y limitación transitoria. «me cuesta girar la llave cuando duele la muñeca» No nota rigidez persistente entre los eventos. Describe hinchazón que fluctúa durante la semana, con mayor molestia al final de la jornada. El dolor interrumpe el sueño algunas noches. Revisión por sistemas: No refiere sicca ni úlceras orales; niega infección gastrointestinal o genitourinaria reciente.\\nANTECEDENTES\\nPersonales: Hipertensión arterial controlada.\\nFarmacológicos: Losartán 50 mg por vía oral cada día.\\nQuirúrgicos: Cesárea hace 16 años, sin complicaciones.\\nGineco-obstétricos: G2P2, última menstruación hace 14 meses.\\nTóxicos: No fuma; consumo de alcohol esporádico.\\nAlergias: Niega alergias medicamentosas conocidas.\\nFamiliares: Padre con diabetes tipo 2; sin historia autoinmune conocida.\\nExposiciones: Nódulo subcutáneo pequeño en superficie extensora del codo.\\nPARACLÍNICOS (traídos)\\nVSG 25 mm/h, PCR no reactiva, FR negativo (13 UI/mL), anti-CCP negativo (14,0 U/mL). Hb 12,3 g/dL, leucocitos 5.850/mm³, creatinina 0,58 mg/dL, TFG 113 mL/min/1,73m², parcial de orina sin proteinuria ni hematuria, ALT 13 U/L.\\nEXAMEN FÍSICO\\nPA 120/84 mmHg, FC 83 lpm, peso 88,4 kg, talla 174 cm. Consulta fuera de crisis: no hay aumento de volumen ni calor en carpo izquierdo; movilidad completa al examen de hoy.\", \"analisis\": \"IMPRESIÓN DIAGNÓSTICA\\n1. Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de carpo izquierdo.\\n2. Artralgias de características mixtas.\\nANÁLISIS\\nLa rigidez, la distribución clínica y los hallazgos de carpo izquierdo favorecen un proceso inflamatorio. La serología y los reactantes respaldan la necesidad de valoración especializada, sin definir el diagnóstico de manera aislada.\\nPLAN\\n- Se solicita valoración prioritaria por Reumatología para definir necesidad de FAME y establecer actividad basal.\\n- Ordeno ecografía Doppler y radiografías de las articulaciones comprometidas.\\n- Acetaminofén 500 mg vía oral cada 8 horas si dolor, máximo 3 g al día durante cinco días.\\n- Control en tres semanas con resultados; consultar antes si presenta fiebre o aumento rápido del derrame.\", \"_meta\": {\"formato\": \"F1\", \"tipo\": \"T1\", \"patron\": \"pal\", \"semilla\": \"perfil:69\"}}",
+    "_meta": {
+      "fuente": "json",
+      "metodo_extraccion": "json",
+      "registro": 1,
+      "modelo_llm": "llama3.1:8b",
+      "fecha_proceso": "2026-12-11T20:19:15"
+    },
+    "etiqueta": "AR"
+  },
+  {
+    "id": "S744591",
+    "demografia": {
+      "edad": 30,
+      "sexo": "F",
+      "ocupacion": null,
+      "ruralidad": "urbano",
+      "municipio": "Tunja"
+    },
+    "motivo": "Dolor y rigidez en cintura escapular bilateral",
+    "evolucion": {
+      "semanas": 24,
+      "inicio": "insidioso",
+      "curso": "persistente",
+      "rigidez_matutina_min": 75,
+      "observaciones": "Dolor en cintura escapular bilateral y rigidez matutina de 75 minutos, que cede parcialmente al moverse y empeora después del reposo."
+    },
+    "articulaciones": [
+      {
+        "sitio": "cintura escapular",
+        "dedo": null,
+        "lado": "bilateral",
+        "dolor": true,
+        "dolor_temporalidad": "actual",
+        "hinchazon_referida": true,
+        "sinovitis_objetiva": false,
+        "observaciones": "Empastamiento doloroso en cintura escapular bilateral; elevación activa limitada y dolor con rotación externa, sin eritema."
+      }
+    ],
+    "sintomas": {
+      "fiebre": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "ojo_rojo": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "diarrea": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "fatiga": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      }
+    },
+    "antecedentes": {
+      "enfermedades": [
+        {
+          "nombre": "Hipotiroidismo",
+          "estado": "activa",
+          "observaciones": "En manejo estable"
+        }
+      ],
+      "familiares": [
+        {
+          "parentesco": null,
+          "enfermedad": "Diabetes tipo 2",
+          "observaciones": null
+        }
+      ],
+      "gineco": "G3P2A1",
+      "toxicos": {
+        "tabaco": {
+          "actual": false,
+          "exfumador": true,
+          "sin_tabaco_desde_anios": 5,
+          "tiempo_fumando_anios": null,
+          "observaciones": null
+        },
+        "alcohol": {
+          "actual": false,
+          "frecuencia": null,
+          "observaciones": null
+        },
+        "otras_sustancias": []
+      },
+      "alergias": [
+        {
+          "sustancia": "Sulfas",
+          "reaccion": "Urticaria",
+          "observaciones": null
+        }
+      ],
+      "cirugias": [
+        {
+          "procedimiento": "Colecistectomía laparoscópica",
+          "hace_anios": 6,
+          "observaciones": null
+        }
+      ],
+      "exposiciones": [
+        {
+          "agente": "Lactancia",
+          "duracion_anios": 9,
+          "temporalidad": "previa",
+          "observaciones": null
+        }
+      ],
+      "observaciones": null
+    },
+    "medicacion": [
+      {
+        "farmaco": "Levotiroxina",
+        "via": "oral",
+        "dosis_mg": 50,
+        "frecuencia": "cada mañana",
+        "estado": "actual",
+        "observaciones": null
+      }
+    ],
+    "signos": {
+      "pa_sis": 129,
+      "pa_dia": 75,
+      "fc": 63,
+      "peso_kg": 74.7,
+      "talla_cm": 166,
+      "observaciones": null
+    },
+    "laboratorio": {
+      "vsg_mm_h": 55,
+      "pcr": "no reactiva",
+      "fr": "negativo",
+      "anti_ccp_u_ml": 16,
+      "hb_g_dl": 12.5,
+      "creatinina_mg_dl": 0.59,
+      "tfg": 124,
+      "fecha": null,
+      "observaciones": null
+    },
+    "impresion": [
+      {
+        "texto": "Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de cintura escapular bilateral.",
+        "orden": 1,
+        "certeza": "sospechada",
+        "observaciones": null
+      },
+      {
+        "texto": "Dolor articular de predominio inflamatorio.",
+        "orden": 2,
+        "certeza": "sospechada",
+        "observaciones": null
+      }
+    ],
+    "plan": {
+      "medicamentos": [
+        {
+          "farmaco": "Acetaminofén",
+          "via": "oral",
+          "dosis_mg": 500,
+          "frecuencia_h": 8,
+          "dias": 5,
+          "si_se_requiere": true,
+          "dosis_maxima_diaria_mg": 3000,
+          "observaciones": null
+        }
+      ],
+      "estudios": [
+        "Ecografía Doppler",
+        "Radiografías de las articulaciones comprometidas"
+      ],
+      "derivaciones": [],
+      "control_semanas": 3,
+      "observaciones": null
+    },
+    "texto_original": "{\"hallazgos\": \"MOTIVO DE CONSULTA\\nDolor y rigidez en cintura escapular bilateral.\\nENFERMEDAD ACTUAL\\nPaciente de 30 años, mujer, auxiliar contable, residente en Tunja, remitida desde medicina general. Cuadro de 24 semanas, de inicio insidioso, con dolor en cintura escapular bilateral y rigidez matutina de 75 minutos, que cede parcialmente al moverse y empeora después del reposo. Tiene dificultad para elevar los brazos al vestirse y peinarse. «me cuesta ponerme una chaqueta» Ha probado analgésicos comunes con respuesta incompleta. Describe hinchazón que fluctúa durante la semana, con mayor molestia al final de la jornada. No refiere despertares nocturnos relacionados con el dolor. Revisión por sistemas: No ha presentado psoriasis, ojo rojo doloroso, diarrea reciente ni síntomas urinarios.\\nANTECEDENTES\\nPersonales: Hipotiroidismo en manejo estable.\\nFarmacológicos: Levotiroxina 50 mcg por vía oral cada mañana.\\nQuirúrgicos: Colecistectomía laparoscópica hace seis años.\\nGineco-obstétricos: G3P2A1, menstruaciones cada 28 a 30 días.\\nTóxicos: Dejó de fumar hace cinco años.\\nAlergias: Urticaria tras sulfas, según refiere.\\nFamiliares: Padre con diabetes tipo 2; sin historia autoinmune conocida.\\nExposiciones: Lactancia acumulada cercana a nueve meses.\\nPARACLÍNICOS (traídos)\\nVSG 55 mm/h, PCR no reactiva, FR negativo (8 UI/mL), anti-CCP negativo (16,0 U/mL). Hb 12,5 g/dL, leucocitos 6.500/mm³, creatinina 0,59 mg/dL, TFG 124 mL/min/1,73m², parcial de orina sin proteinuria ni hematuria, ALT 14 U/L.\\nEXAMEN FÍSICO\\nPA 129/75 mmHg, FC 63 lpm, peso 74,7 kg, talla 166 cm. Empastamiento doloroso en cintura escapular bilateral; elevación activa limitada y dolor con rotación externa, sin eritema.\", \"analisis\": \"IMPRESIÓN DIAGNÓSTICA\\n1. Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de cintura escapular bilateral.\\n2. Dolor articular de predominio inflamatorio.\\nANÁLISIS\\nLa rigidez, la distribución clínica y los hallazgos de cintura escapular bilateral favorecen un proceso inflamatorio. La serología y los reactantes respaldan la necesidad de valoración especializada, sin definir el diagnóstico de manera aislada.\\nPLAN\\n- Se solicita valoración prioritaria por Reumatología para definir necesidad de FAME y establecer actividad basal.\\n- Ordeno ecografía Doppler y radiografías de las articulaciones comprometidas.\\n- Acetaminofén 500 mg vía oral cada 8 horas si dolor, máximo 3 g al día durante cinco días.\\n- Control en tres semanas con resultados; consultar antes si presenta fiebre o aumento rápido del derrame.\", \"_meta\": {\"formato\": \"F1\", \"tipo\": \"T1\", \"patron\": \"shoulder\", \"semilla\": \"perfil:104\"}}",
+    "_meta": {
+      "fuente": "json",
+      "metodo_extraccion": "json",
+      "registro": 2,
+      "modelo_llm": "llama3.1:8b",
+      "fecha_proceso": "2026-12-11T20:20:12"
+    },
+    "etiqueta": "AR"
+  },
+  {
+    "id": "S744591",
+    "demografia": {
+      "edad": 56,
+      "sexo": "F",
+      "ocupacion": null,
+      "ruralidad": "urbano",
+      "municipio": "Armenia"
+    },
+    "motivo": "Episodios de inicio súbito en MCF de la mano derecha",
+    "evolucion": {
+      "semanas": null,
+      "inicio": "agudo",
+      "curso": "episodico",
+      "rigidez_matutina_min": null,
+      "observaciones": "Cada crisis dura entre 24 y 72 horas y cede por completo, con intervalos asintomáticos"
+    },
+    "articulaciones": [
+      {
+        "sitio": "MCF",
+        "dedo": null,
+        "lado": "der",
+        "dolor": true,
+        "dolor_temporalidad": "episodica",
+        "hinchazon_referida": true,
+        "sinovitis_objetiva": false,
+        "observaciones": "La muñeca se hincha por unas horas y luego baja"
+      }
+    ],
+    "sintomas": {
+      "fiebre": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "ojo_rojo": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "diarrea": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "fatiga": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": null
+      }
+    },
+    "antecedentes": {
+      "enfermedades": [
+        {
+          "nombre": "Diabetes mellitus tipo 2",
+          "estado": "previa",
+          "observaciones": "Sin complicaciones conocidas"
+        }
+      ],
+      "familiares": [
+        {
+          "parentesco": null,
+          "enfermedad": "Artritis",
+          "observaciones": "Diagnóstico no precisado"
+        }
+      ],
+      "gineco": "G3P3, menopausia a los 52 años",
+      "toxicos": {
+        "tabaco": {
+          "actual": false,
+          "exfumador": null,
+          "sin_tabaco_desde_anios": null,
+          "tiempo_fumando_anios": null,
+          "observaciones": null
+        },
+        "alcohol": {
+          "actual": false,
+          "frecuencia": null,
+          "observaciones": null
+        },
+        "otras_sustancias": []
+      },
+      "alergias": [
+        {
+          "sustancia": "Penicilina",
+          "reaccion": "Exantema",
+          "observaciones": null
+        }
+      ],
+      "cirugias": [
+        {
+          "procedimiento": "Apendicectomía",
+          "hace_anios": null,
+          "observaciones": "En la adolescencia"
+        }
+      ],
+      "exposiciones": [],
+      "observaciones": null
+    },
+    "medicacion": [
+      {
+        "farmaco": "Metformina",
+        "via": "oral",
+        "dosis_mg": 850,
+        "frecuencia": "cada día",
+        "estado": "actual",
+        "observaciones": null
+      }
+    ],
+    "signos": {
+      "pa_sis": null,
+      "pa_dia": null,
+      "fc": 75,
+      "peso_kg": 83.8,
+      "talla_cm": 178,
+      "observaciones": null
+    },
+    "laboratorio": {
+      "vsg_mm_h": 28,
+      "pcr": "no reactiva",
+      "fr": "positivo",
+      "anti_ccp_u_ml": 339,
+      "hb_g_dl": 12.6,
+      "creatinina_mg_dl": 0.69,
+      "tfg": 102,
+      "fecha": null,
+      "observaciones": null
+    },
+    "impresion": [
+      {
+        "texto": "Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de MCF de la mano derecha.",
+        "orden": 1,
+        "certeza": "confirmada",
+        "observaciones": null
+      },
+      {
+        "texto": "Síndrome doloroso regional asociado.",
+        "orden": 2,
+        "certeza": "confirmada",
+        "observaciones": null
+      }
+    ],
+    "plan": {
+      "medicamentos": [
+        {
+          "farmaco": "Acetaminofén",
+          "via": "oral",
+          "dosis_mg": 500,
+          "frecuencia_h": 8,
+          "dias": 5,
+          "si_se_requiere": true,
+          "dosis_maxima_diaria_mg": 3000,
+          "observaciones": null
+        }
+      ],
+      "estudios": [
+        "Ecografía Doppler",
+        "Radiografías de las articulaciones comprometidas"
+      ],
+      "derivaciones": [
+        "Valoración prioritaria por Reumatología"
+      ],
+      "control_semanas": 3,
+      "observaciones": null
+    },
+    "texto_original": "{\"hallazgos\": \"MC: Dolor y rigidez en MCF de la mano derecha.\\nEA: Paciente de 56 años, mujer, enfermera, residente en Armenia, remitida por medicina general por episodios de inicio súbito en MCF de la mano derecha. Cada crisis dura entre 24 y 72 horas y cede por completo, con intervalos asintomáticos; durante el episodio refiere calor y limitación transitoria. «la muñeca se hincha por unas horas y luego baja» No nota rigidez persistente entre los eventos. Describe hinchazón que fluctúa durante la semana, con mayor molestia al final de la jornada. El dolor interrumpe el sueño algunas noches. RxS: No ha presentado psoriasis, ojo rojo doloroso, diarrea reciente ni síntomas urinarios.\\nANTECEDENTES:\\nPATOLOGICOS: Diabetes mellitus tipo 2, sin complicaciones conocidas.\\nFARMACOLOGICOS: Metformina 850 mg por vía oral con desayuno y comida.\\nQX: Apendicectomía en la adolescencia.\\nGO: G3P3, menopausia a los 52 años.\\nTOXICOS: Niega consumo de tabaco; alcohol ocasional.\\nALERGICOS: Exantema con penicilina en la infancia.\\nFAMILIARES: Madre con artritis de diagnóstico no precisado.\\nEXPOSICIONES: Niega exposición ocupacional a solventes o sílice.\\nPARACLINICOS (traidos): VSG 28 mm/h, PCR no reactiva, FR positivo (43 UI/mL), anti-CCP positivo (339,0 U/mL). Hb 12,6 g/dL, leucocitos 7.100/mm³, creatinina 0,69 mg/dL, TFG 102 mL/min/1,73m², parcial de orina sin proteinuria ni hematuria, ALT 22 U/L.\\nEF: PA 109/80 mmHg, FC 75 lpm, peso 83,8 kg, talla 178 cm. Consulta fuera de crisis: no hay aumento de volumen ni calor en MCF de la mano derecha; movilidad completa al examen de hoy.\", \"analisis\": \"IDX:\\n1. Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de MCF de la mano derecha.\\n2. Síndrome doloroso regional asociado.\\nANALISIS: La rigidez, la distribución clínica y los hallazgos de MCF de la mano derecha favorecen un proceso inflamatorio. La serología y los reactantes respaldan la necesidad de valoración especializada, sin definir el diagnóstico de manera aislada.\\nPLAN:\\n- Se solicita valoración prioritaria por Reumatología para definir necesidad de FAME y establecer actividad basal.\\n- Ordeno ecografía Doppler y radiografías de las articulaciones comprometidas.\\n- Acetaminofén 500 mg vía oral cada 8 horas si dolor, máximo 3 g al día durante cinco días.\\n- Control en tres semanas con resultados; consultar antes si presenta fiebre o aumento rápido del derrame.\", \"_meta\": {\"formato\": \"F3\", \"tipo\": \"T1\", \"patron\": \"pal\", \"semilla\": \"perfil:110\"}}",
+    "_meta": {
+      "fuente": "json",
+      "metodo_extraccion": "json",
+      "registro": 3,
+      "modelo_llm": "llama3.1:8b",
+      "fecha_proceso": "2026-12-11T20:21:07"
+    },
+    "etiqueta": "AR"
+  }
+]

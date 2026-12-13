@@ -1,0 +1,6 @@
+-r requirements.txt
+PyMuPDF
+pytesseract
+opencv-python-headless
+Pillow
+numpy

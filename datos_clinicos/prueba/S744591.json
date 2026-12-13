@@ -1,0 +1,198 @@
+{
+  "id": "S744591",
+  "demografia": {
+    "edad": 29,
+    "sexo": "F",
+    "ocupacion": null,
+    "ruralidad": "rural",
+    "municipio": "Tumaco"
+  },
+  "motivo": "Dolor y rigidez en manos",
+  "evolucion": {
+    "semanas": 20,
+    "inicio": null,
+    "curso": "persistente",
+    "rigidez_matutina_min": 75,
+    "observaciones": "Dolor en MCF e IFP de ambas manos, rigidez matutina de 75 minutos, cede parcialmente al moverse y empeora después del reposo."
+  },
+  "articulaciones": [
+    {
+      "sitio": "MCF",
+      "dedo": null,
+      "lado": "bilateral",
+      "dolor": true,
+      "dolor_temporalidad": "actual",
+      "hinchazon_referida": true,
+      "sinovitis_objetiva": true,
+      "observaciones": "Dolor y rigidez en MCF e IFP de ambas manos"
+    },
+    {
+      "sitio": "IFP",
+      "dedo": null,
+      "lado": "bilateral",
+      "dolor": true,
+      "dolor_temporalidad": "actual",
+      "hinchazon_referida": true,
+      "sinovitis_objetiva": true,
+      "observaciones": "Dolor y rigidez en MCF e IFP de ambas manos"
+    }
+  ],
+  "sintomas": {
+    "fiebre": {
+      "presente": false,
+      "temporalidad": null,
+      "observaciones": null
+    },
+    "ojo_rojo": {
+      "presente": false,
+      "temporalidad": null,
+      "observaciones": null
+    },
+    "diarrea": {
+      "presente": false,
+      "temporalidad": null,
+      "observaciones": null
+    },
+    "fatiga": {
+      "presente": true,
+      "temporalidad": "actual",
+      "observaciones": "Pierde fuerza al sujetar la taza"
+    }
+  },
+  "antecedentes": {
+    "enfermedades": [
+      {
+        "nombre": "Hipertensión arterial",
+        "estado": "activa",
+        "observaciones": null
+      }
+    ],
+    "familiares": [
+      {
+        "parentesco": "Padre",
+        "enfermedad": "Diabetes tipo 2",
+        "observaciones": null
+      }
+    ],
+    "gineco": "G2P2, ciclos regulares; lactancia acumulada de 10 meses",
+    "toxicos": {
+      "tabaco": {
+        "actual": false,
+        "exfumador": false,
+        "sin_tabaco_desde_anios": null,
+        "tiempo_fumando_anios": null,
+        "observaciones": "Tabaquismo pasivo en el hogar por varios años"
+      },
+      "alcohol": {
+        "actual": false,
+        "frecuencia": null,
+        "observaciones": null
+      },
+      "otras_sustancias": [
+        {
+          "nombre": "Sulfas",
+          "actual": false,
+          "observaciones": "Urticaria tras sulfas"
+        }
+      ]
+    },
+    "alergias": [
+      {
+        "sustancia": "Sulfas",
+        "reaccion": "Urticaria",
+        "observaciones": null
+      }
+    ],
+    "cirugias": [
+      {
+        "procedimiento": "Colecistectomía laparoscópica",
+        "hace_anios": 6,
+        "observaciones": null
+      }
+    ],
+    "exposiciones": [
+      {
+        "agente": "Lactancia",
+        "duracion_anios": 9,
+        "temporalidad": "previa",
+        "observaciones": null
+      }
+    ],
+    "observaciones": null
+  },
+  "medicacion": [
+    {
+      "farmaco": "Losartán",
+      "via": "oral",
+      "dosis_mg": 50,
+      "frecuencia": "cada día",
+      "estado": "actual",
+      "observaciones": null
+    }
+  ],
+  "signos": {
+    "pa_sis": null,
+    "pa_dia": null,
+    "fc": 78,
+    "peso_kg": 56.3,
+    "talla_cm": 150,
+    "observaciones": null
+  },
+  "laboratorio": {
+    "vsg_mm_h": 56,
+    "pcr": "reactiva",
+    "fr": "positivo",
+    "anti_ccp_u_ml": 16,
+    "hb_g_dl": 12.3,
+    "creatinina_mg_dl": 0.74,
+    "tfg": 112,
+    "fecha": null,
+    "observaciones": null
+  },
+  "impresion": [
+    {
+      "texto": "Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de MCF e IFP de ambas manos.",
+      "orden": 1,
+      "certeza": "sospechada",
+      "observaciones": null
+    },
+    {
+      "texto": "Dolor articular con componente inflamatorio.",
+      "orden": 2,
+      "certeza": "sospechada",
+      "observaciones": null
+    }
+  ],
+  "plan": {
+    "medicamentos": [
+      {
+        "farmaco": "Acetaminofén",
+        "via": "oral",
+        "dosis_mg": 500,
+        "frecuencia_h": 8,
+        "dias": 5,
+        "si_se_requiere": true,
+        "dosis_maxima_diaria_mg": 3000,
+        "observaciones": null
+      }
+    ],
+    "estudios": [
+      "Ecografía Doppler",
+      "Radiografías de las articulaciones comprometidas"
+    ],
+    "derivaciones": [
+      "Valoración prioritaria por Reumatología"
+    ],
+    "control_semanas": 3,
+    "observaciones": null
+  },
+  "texto_original": "{\"hallazgos\": \"MC: Dolor y rigidez en MCF e IFP de ambas manos.\\nEA: Paciente de 29 años, mujer, vendedora ambulante, residente en zona rural de Tumaco, remitida desde medicina general. Cuadro de 20 semanas, de inicio intermitente, con dolor en MCF e IFP de ambas manos y rigidez matutina de 75 minutos, que cede parcialmente al moverse y empeora después del reposo. Le cuesta abotonarse y manipular objetos pequeños. «pierdo fuerza al sujetar la taza» Ha probado analgésicos comunes con respuesta incompleta. Describe hinchazón que fluctúa durante la semana, con mayor molestia al final de la jornada. El dolor interrumpe el sueño algunas noches. RxS: Sin pérdida ponderal importante, lesiones en piel o cambios visuales; niega cefalea nueva.\\nANTECEDENTES:\\nPATOLOGICOS: Hipertensión arterial controlada.\\nFARMACOLOGICOS: Losartán 50 mg por vía oral cada día.\\nQX: Colecistectomía laparoscópica hace seis años.\\nGO: G2P2, ciclos regulares; lactancia acumulada de 10 meses.\\nTOXICOS: Tabaquismo pasivo en el hogar por varios años.\\nALERGICOS: Urticaria tras sulfas, según refiere.\\nFAMILIARES: Padre con diabetes tipo 2; sin historia autoinmune conocida.\\nEXPOSICIONES: Lactancia acumulada cercana a nueve meses.\\nPARACLINICOS (traidos): VSG 56 mm/h, PCR reactiva, FR positivo (83 UI/mL), anti-CCP negativo (16,0 U/mL). Hb 12,3 g/dL, leucocitos 3.950/mm³, creatinina 0,74 mg/dL, TFG 112 mL/min/1,73m², parcial de orina sin proteinuria ni hematuria, ALT 18 U/L.\\nEF: PA 121/66 mmHg, FC 78 lpm, peso 56,3 kg, talla 150 cm. Sinovitis blanda y dolorosa en MCF e IFP de ambas manos, sin eritema; cierre de puño y compresión de MCF dolorosos.\", \"analisis\": \"IDX:\\n1. Sospecha de artritis inflamatoria temprana, con posibilidad de artritis reumatoide por confirmar y compromiso de MCF e IFP de ambas manos.\\n2. Dolor articular con componente inflamatorio.\\nANALISIS: La rigidez, la distribución clínica y los hallazgos de MCF e IFP de ambas manos favorecen un proceso inflamatorio. La serología y los reactantes respaldan la necesidad de valoración especializada, sin definir el diagnóstico de manera aislada.\\nPLAN:\\n- Se solicita valoración prioritaria por Reumatología para definir necesidad de FAME y establecer actividad basal.\\n- Ordeno ecografía Doppler y radiografías de las articulaciones comprometidas.\\n- Acetaminofén 500 mg vía oral cada 8 horas si dolor, máximo 3 g al día durante cinco días.\\n- Control en tres semanas con resultados; consultar antes si presenta fiebre o aumento rápido del derrame.\", \"_meta\": {\"formato\": \"F3\", \"tipo\": \"T1\", \"patron\": \"small\", \"semilla\": \"perfil:151\"}}",
+  "_meta": {
+    "fuente": "json",
+    "metodo_extraccion": "json",
+    "registro": 6,
+    "modelo_llm": "llama3.1:8b",
+    "fecha_proceso": "2026-12-11T20:12:22"
+  },
+  "etiqueta": "AR"
+}
