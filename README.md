@@ -19,7 +19,7 @@ Tesseract OCR debe estar instalado en el sistema y contar con el idioma español
 ## Configuración `.env`
 ```env
 LLM_PROVIDER=ollama
-LLM_MODEL=llama3.1:8b
+LLM_MODEL=qwen3.5:4b
 OLLAMA_BASE_URL=http://localhost:11434/api/chat
 OLLAMA_THINK=false
 DEBUG=false

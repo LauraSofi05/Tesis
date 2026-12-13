@@ -48,7 +48,7 @@
       "tipo": "T1",
       "sospecha_medico": "alta",
       "patron": "pal",
-      "semilla": "perfil:110"
+      "semilla": "perfil:110",
 
     }
   }
