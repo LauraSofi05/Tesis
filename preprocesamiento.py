@@ -299,9 +299,6 @@ PLANTILLA = {
     "laboratorio": {"vsg_mm_h": None, "pcr": None, "fr": None, "anti_ccp_u_ml": None,
                     "hb_g_dl": None, "creatinina_mg_dl": None, "tfg": None,
                     "fecha": None, "observaciones": None},
-    "impresion": [],
-    "plan": {"medicamentos": [], "estudios": [], "derivaciones": [],
-             "control_semanas": None, "observaciones": None},
     "texto_original": None,
 }
 
@@ -318,10 +315,6 @@ PLANTILLA_ITEMS = {
                                   "temporalidad": None, "observaciones": None},
     "medicacion": {"farmaco": None, "via": None, "dosis_mg": None, "frecuencia": None,
                    "estado": None, "observaciones": None},
-    "impresion": {"texto": None, "orden": None, "certeza": None, "observaciones": None},
-    "plan.medicamentos": {"farmaco": None, "via": None, "dosis_mg": None,
-                          "frecuencia_h": None, "dias": None, "si_se_requiere": None,
-                          "dosis_maxima_diaria_mg": None, "observaciones": None},
 }
 
 CAMPOS_NUMERICOS = {
@@ -331,14 +324,14 @@ CAMPOS_NUMERICOS = {
     "antecedentes.exposiciones.duracion_anios",
     "signos.pa_sis", "signos.pa_dia", "signos.fc", "signos.peso_kg", "signos.talla_cm",
     "laboratorio.vsg_mm_h", "laboratorio.anti_ccp_u_ml", "laboratorio.hb_g_dl",
-    "laboratorio.creatinina_mg_dl", "laboratorio.tfg", "plan.control_semanas",
-    "medicacion.dosis_mg", "plan.medicamentos.dosis_mg", "plan.medicamentos.frecuencia_h",
-    "plan.medicamentos.dias", "plan.medicamentos.dosis_maxima_diaria_mg", "impresion.orden",
+    "laboratorio.creatinina_mg_dl", "laboratorio.tfg", 
+    "medicacion.dosis_mg",
+  
 }
 
 CAMPOS_BOOL = {
     "antecedentes.toxicos.tabaco.actual", "antecedentes.toxicos.tabaco.exfumador",
-    "antecedentes.toxicos.alcohol.actual", "plan.medicamentos.si_se_requiere",
+    "antecedentes.toxicos.alcohol.actual"
 }
 
 def _a_numero(v):

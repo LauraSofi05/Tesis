@@ -119,29 +119,33 @@ REGLAS_NORMALIZACION = """REGLAS DE NORMALIZACIÓN:
    (ej.: "genero"/"sexo"/"sex" -> sexo; "ciudad"/"municipio"/"procedencia" -> municipio;
    "eritrosedimentación"/"VSG"/"ESR" -> vsg_mm_h; "proteína C reactiva"/"PCR"/"CRP" -> pcr;
    "factor reumatoide"/"FR"/"RA test" -> fr; "anticuerpos anti péptido citrulinado"/"ACPA"/"anti-CCP" -> anti_ccp_u_ml).
-4. Usa un sitio articular base (MCF, IFP, IFD, MTF, muñeca, etc.) y llena "dedo" solo si el número se especifica.
+4. Expande abreviaturas clínicas analizando el contexto (ej.: "MCF"->"metacarpofalángica", "IFP"->"interfalángica proximal", "IFD"->"interfalángica distal", "MTF"->"metatarsofalángica"). Si no reconoces una abreviatura dejala tal cual. Debe seguir el sigueinte formato de salid "Término Completo (ABR)".
+5. Expande siglas y acrónimos médicos (ej.: "AR"->"artritis reumatoide", "HTA"->"hipertensión arterial", "DM"->"diabetes mellitus", "EPOC"->"enfermedad pulmonar obstructiva crónica", "SIDA"->"síndrome de inmunodeficiencia adquirida"). Si no reconoces una sigla dejala tal cual.Si no reconoces una abreviatura dejala tal cual. Debe seguir el sigueinte formato de salid "Término Completo (ABR)".
+6. Usa un sitio articular base (MCF, IFP, IFD, MTF, muñeca, etc.) y llena "dedo" solo si el número se especifica.
    Nunca conviertas "MCF de la mano" en MCF1..MCF5. Crea una entrada por sitio/lado; conserva lado bilateral cuando aplique.
    "sinovitis_objetiva" describe el examen físico/imágenes; "hinchazon_referida" describe lo que cuenta el paciente.
-5. Conserva temporalidad en síntomas, articulaciones y tratamientos: actual, episódica, previa, suspendida o planificada según el campo.
+7. Conserva temporalidad en síntomas, articulaciones y tratamientos: actual, episódica, previa, suspendida o planificada según el campo.
    Añade "observaciones" con matices textuales importantes. Separa uso actual de antecedentes; no infieras duraciones.
    Si el dolor ocurre durante crisis recurrentes y la persona está fuera de crisis, usa "dolor_temporalidad": "episodica", no "actual".
    Para tabaco, "actual" es consumo vigente; si dejó de fumar, marca "exfumador" y convierte tiempo desde el cese a años solo si consta.
    Marca "sinovitis_objetiva" solo si consta en examen o imagen; la hinchazón que relata el paciente va en "hinchazon_referida".
    Enfermedad crónica controlada sigue "activa". En medicamentos distingue actuales, previos y suspendidos.
    Si el plan indica "si dolor"/PRN, marca "si_se_requiere"; conserva máximos diarios en mg.
-6. Unidades: convierte duración clínica a SEMANAS (días/7, meses*4.3, años*52); rigidez matutina a MINUTOS (1 hora = 60);
+8. Unidades: convierte duración clínica a SEMANAS (días/7, meses*4.3, años*52); rigidez matutina a MINUTOS (1 hora = 60);
    dosis a mg (1 g = 1000 mg); frecuencia del plan a horas (c/8h -> 8, cada día -> 24); control a semanas.
    Números con coma decimal -> punto (6,7 -> 6.7). Los valores numéricos van SIN unidades.
-7. Booleanos: "sí/refiere/presenta/positivo" -> true; "niega/no/ausente" -> false; no mencionado -> null.
-8. No confundas ausencia de mención con negación. Las listas de enfermedades, familiares, alergias, cirugías y exposiciones contienen SOLO hallazgos positivos;
+9. Booleanos: "sí/refiere/presenta/positivo" -> true; "niega/no/ausente" -> false; no mencionado -> null.
+10. No confundas ausencia de mención con negación. Las listas de enfermedades, familiares, alergias, cirugías y exposiciones contienen SOLO hallazgos positivos;
    frases como "niega alergias", "no conoce antecedentes familiares" o "niega cirugías" van en "antecedentes.observaciones", nunca como elementos de las listas.
    En "certeza" distingue sospecha/posibilidad de diagnóstico confirmado.
-9. Sexo: "M" o "F". Ruralidad: "rural" si vive en vereda/finca/corregimiento o trabaja en el campo, "urbano" si barrio/ciudad; si no hay pista, null.
-10. "motivo": frase corta del motivo de consulta, corregida. "impresion": diagnósticos en el orden en que aparecen.
+11. Sexo: "M" o "F". Ruralidad: "rural" si vive en vereda/finca/corregimiento o trabaja en el campo, "urbano" si barrio/ciudad; si no hay pista, null.
+12. "motivo": frase corta del motivo de consulta, corregida. "impresion": diagnósticos en el orden en que aparecen.
    En el plan, "estudios" contiene exámenes/procedimientos; valoraciones por especialistas van solo en "derivaciones".
-11. Ignora marcadores de anonimización como [NOMBRE], [DOCUMENTO], [ID_NUM], [TELEFONO], [DIRECCION]: no los copies a ningún campo.
-12. Si hay varias consultas, usa los datos de la más reciente y conserva los antecedentes de todas.
-13. Responde ÚNICAMENTE con un objeto JSON válido (sin ``` ni texto adicional) con exactamente estas llaves."""
+13. Ignora marcadores de anonimización como [NOMBRE], [DOCUMENTO], [ID_NUM], [TELEFONO], [DIRECCION]: no los copies a ningún campo.
+14. Si hay varias consultas, usa los datos de la más reciente y conserva los antecedentes de todas.
+15. Responde ÚNICAMENTE con un objeto JSON válido (sin ``` ni texto adicional) con exactamente estas llaves.
+
+"""
 
 def construir_prompt(contenido, tipo):
     system = (
