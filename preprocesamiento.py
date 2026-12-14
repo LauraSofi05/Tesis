@@ -649,8 +649,13 @@ class PreprocesadorClinico:
         elif fuente == "json":
             entrada_llm = deepcopy(contenido)
             etiqueta = None
+            # Extraer hallazgos para texto_original ANTES de anonimizar
+            texto_original = None
             if isinstance(entrada_llm, dict):
                 etiqueta = normalizar_etiqueta(entrada_llm.get("etiqueta"))
+                # Guardar hallazgos como texto_original (solo esta sección)
+                if "hallazgos" in entrada_llm and isinstance(entrada_llm["hallazgos"], str):
+                    texto_original = entrada_llm["hallazgos"]
                 # Son campos de supervisión: no deben filtrarse al prompt.
                 for clave in list(entrada_llm):
                     if _clave_normalizada(clave) in {
@@ -661,12 +666,10 @@ class PreprocesadorClinico:
             limpio = anonimizar_strings(limpio, anon)
             if isinstance(limpio, dict):
                 limpio.pop("id", None)
-                texto_original = limpio.get("texto_original")
                 limpio.pop("texto_original", None)
-            else:
-                texto_original = None
 
             contenido_llm = json.dumps(limpio, ensure_ascii=False, indent=2)
+            # Si no hay hallazgos, fallback al JSON anonimizado (pero ya no usamos texto_original del input)
             if not isinstance(texto_original, str) or not texto_original.strip():
                 texto_original = json.dumps(limpio, ensure_ascii=False)
 

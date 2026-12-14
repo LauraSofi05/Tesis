@@ -88,13 +88,63 @@ class NvidiaProvider:
             print(f"Error: {e}")
             return None
 
+
+class GeminiProvider:
+    def __init__(self, api_key=None, model=None):
+        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
+        if not self.api_key:
+            raise RuntimeError("Falta GEMINI_API_KEY en el .env")
+        self.model = (model or os.getenv("LLM_MODEL") or "gemini-1.5-flash-latest").strip()
+        self.base_url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
+
+    def send(self, system, user):
+        print(f"Enviando a Gemini ({self.model})...")
+        try:
+            # Gemini usa 'systemInstruction' para el system prompt
+            payload = {
+                "systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"parts": [{"text": user}]}],
+                "generationConfig": {
+                    "temperature": 0.0,
+                    "maxOutputTokens": 4000,
+                    "responseMimeType": "application/json",
+                },
+            }
+            r = requests.post(
+                self.base_url,
+                headers={
+                    "Content-Type": "application/json",
+                    "X-goog-api-key": str(self.api_key),
+                },
+                json=payload,
+                timeout=450,
+            )
+            if r.status_code == 200:
+                cuerpo = r.json()
+                candidates = cuerpo.get("candidates", [])
+                if candidates:
+                    content = candidates[0].get("content", {})
+                    parts = content.get("parts", [])
+                    if parts:
+                        return parts[0].get("text")
+                print("Gemini: respuesta vacía o formato inesperado")
+                return None
+            print(f"Error HTTP {r.status_code}: {r.text[:300]}")
+        except requests.exceptions.ConnectionError:
+            print(f"No se puede conectar a Gemini API")
+        except Exception as e:
+            print(f"Error: {e}")
+        return None
+
 def build_provider(modelo=None):
     nombre = os.getenv("LLM_PROVIDER", "ollama").strip().lower()
     if nombre == "ollama":
         return OllamaProvider(model=modelo)
     if nombre == "nvidia":
         return NvidiaProvider(model=modelo)
-    raise RuntimeError(f"LLM_PROVIDER='{nombre}' no soportado (use 'ollama' o 'nvidia').")
+    if nombre == "gemini":
+        return GeminiProvider(model=modelo)
+    raise RuntimeError(f"LLM_PROVIDER='{nombre}' no soportado (use 'ollama', 'nvidia' o 'gemini').")
 
 ESQUEMA_PROMPT = """{
   "demografia": {"edad": int|null, "sexo": "M"|"F"|null, "ocupacion": str|null, "ruralidad": "rural"|"urbano"|null, "municipio": str|null},
