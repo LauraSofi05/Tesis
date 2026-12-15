@@ -1,0 +1,538 @@
+[
+  {
+    "id": "S379748",
+    "demografia": {
+      "edad": 59,
+      "sexo": "M",
+      "ocupacion": "conductor",
+      "ruralidad": null,
+      "municipio": "Puerres"
+    },
+    "motivo": "Dolor generalizado y cansancio",
+    "evolucion": {
+      "duracion_semanas": 52,
+      "inicio": "subagudo",
+      "curso": null,
+      "rigidez_matutina_min": 10,
+      "rigidez_despues_del_reposo": null,
+      "observaciones": "Dolor generalizado de predominio en hombros, cuello y parte alta de la espalda. Rigidez al despertar de aproximadamente 10 minutos. Cansancio en las tardes durante los últimos meses, con necesidad de pedir relevo en viajes largos, atribuido al estrés laboral."
+    },
+    "articulaciones": [
+      {
+        "sitio": "hombro",
+        "dedo": null,
+        "lado": "bilateral",
+        "dolor": true,
+        "dolor_temporalidad": "actual",
+        "hinchazon_referida": false,
+        "sinovitis_objetiva": false,
+        "limitacion_movimiento": false,
+        "observaciones": "Dolor a la palpación y dolor referido de predominio en hombros. Arcos de movimiento completos."
+      },
+      {
+        "sitio": "columna cervical",
+        "dedo": null,
+        "lado": null,
+        "dolor": true,
+        "dolor_temporalidad": "actual",
+        "hinchazon_referida": false,
+        "sinovitis_objetiva": false,
+        "limitacion_movimiento": null,
+        "observaciones": "Dolor referido de predominio en el cuello."
+      },
+      {
+        "sitio": "mano",
+        "dedo": null,
+        "lado": null,
+        "dolor": true,
+        "dolor_temporalidad": "actual",
+        "hinchazon_referida": false,
+        "sinovitis_objetiva": false,
+        "limitacion_movimiento": null,
+        "observaciones": "Dolor leve a la palpación de los nudillos, sin edema."
+      }
+    ],
+    "sintomas": {
+      "fiebre": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": "Niega fiebre."
+      },
+      "ojo_rojo": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": "Niega ojo rojo."
+      },
+      "diarrea": {
+        "presente": null,
+        "temporalidad": null,
+        "observaciones": "Deposiciones normales."
+      },
+      "fatiga": {
+        "presente": true,
+        "temporalidad": "actual",
+        "observaciones": "Muy cansado en las tardes durante los últimos meses; llega a la casa y se acuesta. Aspecto cansado y palidez leve de mucosas."
+      },
+      "otros": [
+        {
+          "sintoma": "dolor generalizado",
+          "presente": true,
+          "temporalidad": "actual",
+          "observaciones": "Dolor en todo el cuerpo, con predominio en hombros, cuello y parte alta de la espalda."
+        }
+      ],
+      "observaciones": "Niega pérdida de peso, sudoración nocturna, lesiones en piel y síntomas urinarios. No sangrado digestivo. Deposiciones normales."
+    },
+    "antecedentes": {
+      "enfermedades": [
+        {
+          "nombre": "enfermedad de las encías",
+          "estado": "activa",
+          "observaciones": "En tratamiento odontológico con limpiezas profundas."
+        }
+      ],
+      "familiares": [
+        {
+          "parentesco": "madre",
+          "enfermedad": "hipertensión arterial",
+          "observaciones": null
+        }
+      ],
+      "gineco": null,
+      "toxicos": {
+        "tabaco": {
+          "actual": false,
+          "exfumador": false,
+          "sin_tabaco_desde_anios": null,
+          "tiempo_fumando_anios": null,
+          "observaciones": "No fuma."
+        },
+        "alcohol": {
+          "actual": false,
+          "frecuencia": null,
+          "observaciones": "Niega alcohol."
+        },
+        "otras_sustancias": []
+      },
+      "alergias": [],
+      "cirugias": [],
+      "exposiciones": [],
+      "observaciones": "Niega enfermedades crónicas. Farmacológicos: ninguno. Niega cirugías. Niega alergias."
+    },
+    "medicacion": [
+      {
+        "farmaco": "acetaminofén",
+        "via": "oral",
+        "dosis_mg": 1000,
+        "frecuencia": "cada 8 horas si presenta dolor",
+        "estado": null,
+        "observaciones": "Indicado si presenta dolor."
+      }
+    ],
+    "signos": {
+      "pa_sis": 132,
+      "pa_dia": 84,
+      "fc": 80,
+      "peso_kg": 61,
+      "talla_cm": 162,
+      "observaciones": "Aspecto cansado y palidez leve de mucosas."
+    },
+    "laboratorio": [
+      {
+        "prueba": "vsg_mm_h",
+        "nombre_original": "VSG",
+        "valor": 53,
+        "unidades": "mm/h",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "pcr",
+        "nombre_original": "PCR",
+        "valor": null,
+        "unidades": null,
+        "fecha": null,
+        "observaciones": "No reactiva."
+      },
+      {
+        "prueba": "fr",
+        "nombre_original": "FR",
+        "valor": null,
+        "unidades": null,
+        "fecha": null,
+        "observaciones": "Positivo."
+      },
+      {
+        "prueba": "anti_ccp_u_ml",
+        "nombre_original": "Anti-CCP",
+        "valor": 162.2,
+        "unidades": "U/mL",
+        "fecha": null,
+        "observaciones": "Positivo a título alto."
+      },
+      {
+        "prueba": "hemoglobina_g_dl",
+        "nombre_original": "Hb",
+        "valor": 12.1,
+        "unidades": "g/dL",
+        "fecha": null,
+        "observaciones": "Anemia leve a estudio."
+      },
+      {
+        "prueba": "creatinina_mg_dl",
+        "nombre_original": "Creatinina",
+        "valor": 0.92,
+        "unidades": "mg/dL",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "tfg",
+        "nombre_original": "TFG",
+        "valor": 96,
+        "unidades": "mL/min/1,73 m²",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "otra",
+        "nombre_original": "Leucocitos",
+        "valor": 8340,
+        "unidades": "/mm³",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "otra",
+        "nombre_original": "Parcial de orina",
+        "valor": null,
+        "unidades": null,
+        "fecha": null,
+        "observaciones": "Sin proteinuria."
+      },
+      {
+        "prueba": "otra",
+        "nombre_original": "ALT",
+        "valor": 26,
+        "unidades": "U/L",
+        "fecha": null,
+        "observaciones": null
+      }
+    ],
+    "texto_normalizado": "Motivo de consulta: dolor en todo el cuerpo y cansancio. Enfermedad actual: paciente masculino de 59 años, conductor, de Puerres, remitido por médico general con diagnóstico de «ansiedad con somatización» por dolor generalizado. Refiere cuadro de aproximadamente 1 año (52 semanas) de evolución, de inicio subagudo, con dolor generalizado de predominio en hombros, cuello y parte alta de la espalda. Rigidez al despertar de aproximadamente 10 minutos. Durante los últimos meses se siente muy cansado en las tardes; llega a la casa y se acuesta, y ha tenido que pedir relevo en los viajes largos. Lo atribuía al estrés por el trabajo. No ha tomado medicamentos. No refiere hinchazón de articulaciones. Signos y síntomas: niega fiebre, pérdida de peso, sudoración nocturna, lesiones en piel, ojo rojo y síntomas urinarios. No presenta sangrado digestivo y sus deposiciones son normales. Antecedentes: niega enfermedades crónicas. Recibe tratamiento odontológico por enfermedad de las encías, con limpiezas profundas. Farmacológicos: ninguno. Quirúrgicos: niega. Tóxicos: no fuma y niega alcohol. Alergias: niega. Antecedentes familiares: madre con hipertensión arterial (HTA). Paraclínicos: velocidad de sedimentación globular (VSG) 53 mm/h. Proteína C reactiva (PCR) no reactiva. Factor reumatoide (FR) positivo. Anticuerpo anti-péptido citrulinado (Anti-CCP) positivo, 162,2 U/mL. Hemoglobina (Hb) 12,1 g/dL. Leucocitos 8.340/mm³. Creatinina 0,92 mg/dL. Tasa de filtrado glomerular (TFG) 96 mL/min/1,73 m². Parcial de orina sin proteinuria. Alanina transaminasa (ALT) 26 U/L. Examen físico: presión arterial 132/84 mmHg, frecuencia cardíaca 80 lpm, peso 61 kg, talla 162 cm. Aspecto cansado y palidez leve de mucosas. Osteomuscular: dolor a la palpación de hombros y región escapular bilateral, con arcos de movimiento completos. Manos con dolor leve a la palpación de los nudillos, sin edema. Análisis: artralgias difusas con astenia, VSG elevada y FR y Anti-CCP positivos a título alto. Sospecha de artritis reumatoide (AR) temprana en fase de artralgias, en estudio. Anemia leve a estudio. Aunque fue remitido como somatización, la VSG de 53 mm/h, la anemia leve y los autoanticuerpos positivos con Anti-CCP alto hacen que no se considere un cuadro funcional. No hay sinovitis clínica en la evaluación actual. Se debe estudiar la anemia y la VSG elevada en un hombre de esta edad. Plan: radiografías comparativas de manos y pies en proyecciones anteroposterior (AP) y oblicuas; ecografía de manos, con evaluación de articulaciones metacarpofalángicas (MCF) y carpos, para buscar sinovitis subclínica; hemograma con extendido, ferritina y perfil de hierro; VSG y PCR cuantitativa de control; sangre oculta en heces; acetaminofén 1 g (1000 mg) por vía oral cada 8 horas si presenta dolor; control prioritario en 4 semanas con los resultados.",
+    "texto_original": "MC: Pte consulta por dolor en todo el cuerpo y cansancio.\nEA: Pte masculino de 59 años, conductor, de Puerres, remitido por MG con dx de \"ansiedad con somatizacion\" por dolor generalizado. Refiere cuadro de aprox 1 año de evolucion, inicio subagudo, de dolor generalizado de predominio en hombros, cuello y parte alta de la espalda. Rigidez al despertar de aprox 10 min. Cuenta que en los ultimos meses se siente muy cansado en las tardes, \"llego a la casa y me tiro a la cama\", y le ha tocado pedir relevo en los viajes largos. Lo atribuian a estres por el trabajo. No ha tomado medicamentos. No refiere hinchazon de articulaciones.\nRxS: niega fiebre, perdida de peso, sudoracion nocturna, lesiones en piel, ojo rojo, sintomas urinarios. No sangrado digestivo, deposiciones normales.\nANTECEDENTES\nAP: niega enfermedades cronicas. En tto odontologico por enfermedad de las encias, le han hecho limpiezas profundas.\nFarmacologicos: ninguno.\nQx: niega.\nToxicos: no fuma, niega alcohol.\nAlergias: niega.\nAF: madre con HTA.\nPARACLINICOS (traidos)\nVSG 53 mm/h. PCR no reactiva. FR positivo. Anti-CCP positivo (162,2 U/mL). Hb 12,1 g/dL. Leucocitos 8.340/mm³. Creatinina 0,92 mg/dL. TFG 96 mL/min/1,73m². Parcial de orina sin proteinuria. ALT 26 U/L.\nEF: PA 132/84 mmHg, FC 80 lpm, peso 61 kg, talla 162 cm. Aspecto cansado, palidez leve de mucosas.\nC/P s/p.\nOsteomuscular: dolor a la palpacion de hombros y region escapular bilat, arcos completos. Manos con dolor leve a la palpacion de nudillos, sin edema.",
+    "_meta": {
+      "fuente": "json",
+      "metodo_extraccion": "json",
+      "registro": 0,
+      "modelo_llm": "minimaxai/minimax-m3.1-flash",
+      "fecha_proceso": "2026-12-14T23:40:17"
+    },
+    "etiqueta": "AR"
+  },
+  {
+    "id": "S696405",
+    "demografia": {
+      "edad": 43,
+      "sexo": "F",
+      "ocupacion": "modista",
+      "ruralidad": "urbano",
+      "municipio": "Pasto"
+    },
+    "motivo": "Dolor en manos y muñecas",
+    "evolucion": {
+      "duracion_semanas": 43,
+      "inicio": "insidioso",
+      "curso": null,
+      "rigidez_matutina_min": 50,
+      "rigidez_despues_del_reposo": null,
+      "observaciones": "Cuadro de aproximadamente 10 meses de evolución, con dolor que empeora con la costura y el uso prolongado de tijeras y máquina. Rigidez matutina de casi 50 minutos y edema leve referido en las manos."
+    },
+    "articulaciones": [
+      {
+        "sitio": "muñeca",
+        "dedo": null,
+        "lado": "bilateral",
+        "dolor": true,
+        "dolor_temporalidad": "actual",
+        "hinchazon_referida": true,
+        "sinovitis_objetiva": null,
+        "limitacion_movimiento": null,
+        "observaciones": "Dolor en ambas muñecas; leve aumento de volumen blando en el carpo derecho. Dolor a la palpación de ambos carpos. Signos de compresión del nervio mediano bilaterales, con predominio derecho."
+      },
+      {
+        "sitio": "MCF",
+        "dedo": null,
+        "lado": "bilateral",
+        "dolor": true,
+        "dolor_temporalidad": "actual",
+        "hinchazon_referida": true,
+        "sinovitis_objetiva": null,
+        "limitacion_movimiento": null,
+        "observaciones": "Dolor en los nudillos de ambas manos, con edema leve referido. Dolor a la palpación de las metacarpofalángicas 2 a 5 bilaterales. Leve aumento de volumen blando en las metacarpofalángicas 2 y 3 derechas. Squeeze de metacarpofalángicas positivo derecho."
+      },
+      {
+        "sitio": "IFD",
+        "dedo": null,
+        "lado": "bilateral",
+        "dolor": false,
+        "dolor_temporalidad": null,
+        "hinchazon_referida": null,
+        "sinovitis_objetiva": false,
+        "limitacion_movimiento": false,
+        "observaciones": "Interfalángicas distales sin nódulos y libres."
+      },
+      {
+        "sitio": "codo",
+        "dedo": null,
+        "lado": null,
+        "dolor": null,
+        "dolor_temporalidad": null,
+        "hinchazon_referida": null,
+        "sinovitis_objetiva": false,
+        "limitacion_movimiento": null,
+        "observaciones": "Sin sinovitis."
+      },
+      {
+        "sitio": "hombro",
+        "dedo": null,
+        "lado": null,
+        "dolor": null,
+        "dolor_temporalidad": null,
+        "hinchazon_referida": null,
+        "sinovitis_objetiva": false,
+        "limitacion_movimiento": null,
+        "observaciones": "Sin sinovitis."
+      },
+      {
+        "sitio": "rodilla",
+        "dedo": null,
+        "lado": null,
+        "dolor": null,
+        "dolor_temporalidad": null,
+        "hinchazon_referida": null,
+        "sinovitis_objetiva": false,
+        "limitacion_movimiento": null,
+        "observaciones": "Sin sinovitis."
+      },
+      {
+        "sitio": "tobillo",
+        "dedo": null,
+        "lado": null,
+        "dolor": null,
+        "dolor_temporalidad": null,
+        "hinchazon_referida": null,
+        "sinovitis_objetiva": false,
+        "limitacion_movimiento": null,
+        "observaciones": "Sin sinovitis."
+      },
+      {
+        "sitio": "MTF",
+        "dedo": null,
+        "lado": null,
+        "dolor": false,
+        "dolor_temporalidad": null,
+        "hinchazon_referida": null,
+        "sinovitis_objetiva": null,
+        "limitacion_movimiento": null,
+        "observaciones": "Metatarsofalángicas no dolorosas."
+      }
+    ],
+    "sintomas": {
+      "fiebre": {
+        "presente": false,
+        "temporalidad": null,
+        "observaciones": "Niega fiebre; afebril."
+      },
+      "ojo_rojo": {
+        "presente": null,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "diarrea": {
+        "presente": null,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "fatiga": {
+        "presente": null,
+        "temporalidad": null,
+        "observaciones": null
+      },
+      "otros": [
+        {
+          "sintoma": "parestesias nocturnas en pulgar, índice y medio de ambas manos",
+          "presente": true,
+          "temporalidad": "actual",
+          "observaciones": "La despierta y tiene que sacudir las manos."
+        },
+        {
+          "sintoma": "caída de agujas y objetos de las manos",
+          "presente": true,
+          "temporalidad": "actual",
+          "observaciones": "Referido como happening en los últimos tiempos."
+        },
+        {
+          "sintoma": "debilidad de pinza",
+          "presente": true,
+          "temporalidad": "actual",
+          "observaciones": "Fuerza de pinza disminuida en la mano derecha, con leve hipotrofia tenar derecha."
+        },
+        {
+          "sintoma": "obesidad grado I",
+          "presente": true,
+          "temporalidad": "actual",
+          "observaciones": null
+        }
+      ],
+      "observaciones": "Niega lesiones en piel, fenómeno de Raynaud, úlceras orales y ojo seco."
+    },
+    "antecedentes": {
+      "enfermedades": [],
+      "familiares": [
+        {
+          "parentesco": "madre",
+          "enfermedad": "artrosis de rodillas",
+          "observaciones": null
+        }
+      ],
+      "gineco": "G2P2, lactancia acumulada menor de 12 meses. Planea anticoncepción con inyectable mensual.",
+      "toxicos": {
+        "tabaco": {
+          "actual": false,
+          "exfumador": null,
+          "sin_tabaco_desde_anios": null,
+          "tiempo_fumando_anios": null,
+          "observaciones": "No fuma."
+        },
+        "alcohol": {
+          "actual": false,
+          "frecuencia": null,
+          "observaciones": "No consume alcohol."
+        },
+        "otras_sustancias": []
+      },
+      "alergias": [],
+      "cirugias": [],
+      "exposiciones": [
+        {
+          "agente": "polvo y pelusa de telas",
+          "duracion_anios": 20,
+          "temporalidad": "actual",
+          "observaciones": "Exposición crónica en el taller de costura."
+        }
+      ],
+      "observaciones": "Niega antecedentes patológicos, farmacológicos, quirúrgicos y alergias."
+    },
+    "medicacion": [
+      {
+        "farmaco": "naproxeno",
+        "via": "oral",
+        "dosis_mg": 250,
+        "frecuencia": "cada 12 horas por 10 días",
+        "estado": "actual",
+        "observaciones": "Iniciado en el plan de tratamiento."
+      }
+    ],
+    "signos": {
+      "pa_sis": 118,
+      "pa_dia": 76,
+      "fc": 74,
+      "peso_kg": 71,
+      "talla_cm": 149,
+      "observaciones": "Afebril. Tinel y Phalen positivos bilaterales en carpo. Leve hipotrofia tenar derecha y fuerza de pinza disminuida en la mano derecha."
+    },
+    "laboratorio": [
+      {
+        "prueba": "vsg_mm_h",
+        "nombre_original": "VSG",
+        "valor": 10,
+        "unidades": "mm/h",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "pcr",
+        "nombre_original": "PCR",
+        "valor": null,
+        "unidades": null,
+        "fecha": null,
+        "observaciones": "No reactiva."
+      },
+      {
+        "prueba": "fr",
+        "nombre_original": "FR",
+        "valor": null,
+        "unidades": null,
+        "fecha": null,
+        "observaciones": "Negativo."
+      },
+      {
+        "prueba": "anti_ccp_u_ml",
+        "nombre_original": "anti-CCP",
+        "valor": 5.6,
+        "unidades": "U/mL",
+        "fecha": null,
+        "observaciones": "Negativo."
+      },
+      {
+        "prueba": "hemoglobina_g_dl",
+        "nombre_original": "Hb",
+        "valor": 13.7,
+        "unidades": "g/dL",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "creatinina_mg_dl",
+        "nombre_original": "creatinina",
+        "valor": 0.72,
+        "unidades": "mg/dL",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "tfg",
+        "nombre_original": "TFG",
+        "valor": 106,
+        "unidades": "mL/min/1,73 m²",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "otra",
+        "nombre_original": "leucocitos",
+        "valor": 4690,
+        "unidades": "/mm³",
+        "fecha": null,
+        "observaciones": null
+      },
+      {
+        "prueba": "otra",
+        "nombre_original": "parcial de orina",
+        "valor": null,
+        "unidades": null,
+        "fecha": null,
+        "observaciones": "Sin proteinuria."
+      },
+      {
+        "prueba": "otra",
+        "nombre_original": "ALT",
+        "valor": 19,
+        "unidades": "U/L",
+        "fecha": null,
+        "observaciones": null
+      }
+    ],
+    "texto_normalizado": "Motivo de consulta: dolor en manos y muñecas. Paciente femenina de 43 años, modista, de Pasto, remitida por medicina general. Refiere cuadro de aproximadamente 10 meses de evolución, de inicio insidioso, con dolor en ambas muñecas y nudillos de ambas manos. En las mañanas tiene las manos tiesas durante casi 50 minutos y refiere que se le hinchan un poco. El dolor empeora con la costura, especialmente después de pasar muchas horas cortando tela con tijera y usando la máquina; entre más actividades realiza, más dolor presenta. Refiere hormigueo nocturno en pulgar, índice y medio de ambas manos, que la despierta y obliga a sacudir las manos. Últimamente se le caen las agujas y los objetos de las manos. No ha tomado medicamentos. Niega fiebre, lesiones en piel, fenómeno de Raynaud, úlceras orales y ojo seco. Presenta obesidad grado I. Antecedentes: niega antecedentes patológicos, farmacológicos, quirúrgicos y alergias. Gineco-obstétricos: G2P2, lactancia acumulada menor de 12 meses; planea anticoncepción con inyectable mensual. No fuma ni consume alcohol. Exposición ocupacional crónica a polvo y pelusa de telas en el taller desde hace 20 años. Antecedente familiar: madre con artrosis de rodillas. Paraclinicos: velocidad de sedimentación globular (VSG) 10 mm/h; proteína C reactiva (PCR) no reactiva; factor reumatoide (FR) negativo; anticuerpos anti-péptido citrulinado (anti-CCP) negativos, 5.6 U/mL; hemoglobina 13.7 g/dL; leucocitos 4690/mm³; creatinina 0.72 mg/dL; filtrado glomerular (TFG) 106 mL/min/1,73 m²; parcial de orina sin proteinuria; alanina aminotransferasa (ALT) 19 U/L. Examen físico: presión arterial 118/76 mmHg; frecuencia cardíaca 74 lpm; peso 71 kg; talla 149 cm; afebril. Manos: leve aumento de volumen blando en carpo derecho y metacarpofalángicas (MCF) 2 y 3 derechas; dolor a la palpación de carpos y MCF 2 a 5 bilaterales; squeeze de MCF positivo derecho. Interfalángicas distales (IFD) sin nódulos y libres. Tinel y Phalen positivos bilaterales en carpo. Leve hipotrofia tenar derecha y fuerza de pinza disminuida en la mano derecha. Codos, hombros, rodillas y tobillos sin sinovitis. Metatarsofalángicas (MTF) no dolorosas. Impresión: síndrome del túnel del carpo bilateral, de predominio derecho. Artralgias de manos y carpos, probablemente postvirales y por sobreuso. La clínica se interpreta como compresión bilateral del nervio mediano relacionada con el trabajo de costura; el dolor de nudillos y carpos se considera artralgias probablemente postvirales sumadas al sobreuso, con reactantes normales y factor reumatoide negativo. Plan: electromiografía y neuroconducción de miembros superiores; férulas de reposo nocturnas en posición neutra bilateral; naproxeno 250 mg por vía oral cada 12 horas durante 10 días; pausas activas en el trabajo y ajuste de la altura de la mesa de costura; control en 8 semanas con electromiografía y ampliación de estudios si no hay mejoría.",
+    "texto_original": "MC: PTE CONSULTA POR DOLOR EN MANOS Y MUÑECAS\nEA: pte fem de 43 años, modista, de Pasto, remitida x MG. refiere cuadro de aprox 10 meses de evolucion, inicio insidioso, dolor en ambas muñecas y nudillos de ambas manos, refiere que en las mañanas tiene las manos tiesas casi 50 min y que se le hinchan un poco. dice que el dolor empeora con la costura, mas cuando pasa muchas horas cortando tela con tijera y en la maquina, \"entre mas cosas mas me duele\". refiere hormigueo nocturno en pulgar, indice y medio de ambas manos que la despierta y tiene que sacudir las manos, y que ultimamente se le caen las agujas y los objetos de las manos. no ha tomado medicamentos. niega fiebre, lesiones en piel, raynaud, ulceras orales, ojo seco. presenta obesidad grado i.\nANTECEDENTES:\nPATOLOGICOS: niega\nFARMACOLOGICOS: niega\nQX: niega\nGO: G2P2, lactancia acumulada menor de 12 meses. planifica con inyectable mensual\nTOXICOS: no fuma, no alcohol. OCUPACIONAL: exposicion cronica a polvo y pelusa de telas en el taller desde hace 20 años\nALERGIAS: niega\nFAMILIARES: madre con artrosis de rodillas\nPARACLINICOS (traidos): VSG 10 mm/h, PCR no reactiva, FR negativo, anti-CCP negativo (5,6 U/mL), Hb 13,7 g/dL, leucocitos 4.690/mm3, creatinina 0,72 mg/dL, TFG 106 mL/min/1,73m2, parcial de orina sin proteinuria, ALT 19 U/L\nEF: PA 118/76, FC 74, peso 71 kg, talla 149 cm. BEG afebril\nMANOS: leve aumento de volumen blando en carpo der y 2a-3a MCF der, dolor a la palpacion de carpos y MCF 2-5 bilat, squeeze MCF positivo der. IFD sin nodulos, libres. Tinel positivo bilat en carpo, Phalen positivo bilat. leve hipotrofia tenar der, fuerza de pinza disminuida der.\ncodos, hombros, rodillas y tobillos sin sinovitis. MTF no dolorosas",
+    "_meta": {
+      "fuente": "json",
+      "metodo_extraccion": "json",
+      "registro": 1,
+      "modelo_llm": "minimaxai/minimax-m3.1-flash",
+      "fecha_proceso": "2026-12-14T23:40:52"
+    },
+    "etiqueta": "NO AR"
+  }
+]

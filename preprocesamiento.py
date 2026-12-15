@@ -277,11 +277,16 @@ PLANTILLA = {
     "demografia": {"edad": None, "sexo": None, "ocupacion": None, "ruralidad": None, "municipio": None},
     "motivo": None,
     "evolucion": {"duracion_semanas": None, "inicio": None, "curso": None,
-                  "rigidez_matutina_min": None, "observaciones": None},
+                  "rigidez_matutina_min": None, "rigidez_despues_del_reposo": None,
+                  "observaciones": None},
     "articulaciones": [],
     "sintomas": {
-        nombre: {"presente": None, "temporalidad": None, "observaciones": None}
-        for nombre in ("fiebre", "ojo_rojo", "diarrea", "fatiga")
+        **{
+            nombre: {"presente": None, "temporalidad": None, "observaciones": None}
+            for nombre in ("fiebre", "ojo_rojo", "diarrea", "fatiga")
+        },
+        "otros": [],
+        "observaciones": None
     },
     "antecedentes": {
         "enfermedades": [], "familiares": [], "gineco": None,
@@ -296,16 +301,20 @@ PLANTILLA = {
     "medicacion": [],
     "signos": {"pa_sis": None, "pa_dia": None, "fc": None, "peso_kg": None,
                "talla_cm": None, "observaciones": None},
-    "laboratorio": {"vsg_mm_h": None, "pcr": None, "fr": None, "anti_ccp_u_ml": None,
-                    "hb_g_dl": None, "creatinina_mg_dl": None, "tfg": None,
-                    "fecha": None, "observaciones": None},
+    "laboratorio": [],
+    "texto_normalizado": None,
     "texto_original": None,
 }
 
 PLANTILLA_ITEMS = {
     "articulaciones": {"sitio": None, "dedo": None, "lado": None, "dolor": None,
                        "dolor_temporalidad": None, "hinchazon_referida": None,
-                       "sinovitis_objetiva": None, "observaciones": None},
+                       "sinovitis_objetiva": None, "limitacion_movimiento": None,
+                       "observaciones": None},
+    "sintomas.otros": {"sintoma": None, "presente": None, "temporalidad": None,
+                       "observaciones": None},
+    "laboratorio": {"prueba": None, "nombre_original": None, "valor": None,
+                    "unidades": None, "fecha": None, "observaciones": None},
     "antecedentes.enfermedades": {"nombre": None, "estado": None, "observaciones": None},
     "antecedentes.familiares": {"parentesco": None, "enfermedad": None, "observaciones": None},
     "antecedentes.toxicos.otras_sustancias": {"nombre": None, "actual": None, "observaciones": None},
@@ -323,14 +332,26 @@ CAMPOS_NUMERICOS = {
     "antecedentes.toxicos.tabaco.tiempo_fumando_anios", "antecedentes.cirugias.hace_anios",
     "antecedentes.exposiciones.duracion_anios",
     "signos.pa_sis", "signos.pa_dia", "signos.fc", "signos.peso_kg", "signos.talla_cm",
-    "laboratorio.vsg_mm_h", "laboratorio.anti_ccp_u_ml", "laboratorio.hb_g_dl",
-    "laboratorio.creatinina_mg_dl", "laboratorio.tfg",
+    "laboratorio.valor",
     "medicacion.dosis_mg",
 }
 
 CAMPOS_BOOL = {
     "antecedentes.toxicos.tabaco.actual", "antecedentes.toxicos.tabaco.exfumador",
-    "antecedentes.toxicos.alcohol.actual"
+    "antecedentes.toxicos.alcohol.actual", "evolucion.rigidez_despues_del_reposo",
+}
+
+PRUEBAS_LAB = {
+    "vsg_mm_h": "vsg_mm_h", "vsg": "vsg_mm_h", "esr": "vsg_mm_h", "eritrosedimentacion": "vsg_mm_h",
+    "pcr": "pcr", "crp": "pcr", "proteina c reactiva": "pcr",
+    "fr": "fr", "factor reumatoide": "fr", "ra test": "fr",
+    "anti_ccp_u_ml": "anti_ccp_u_ml", "anti_ccp": "anti_ccp_u_ml", "anti ccp": "anti_ccp_u_ml",
+    "anti-ccp": "anti_ccp_u_ml", "acpa": "anti_ccp_u_ml",
+    "hemoglobina_g_dl": "hemoglobina_g_dl", "hemoglobina": "hemoglobina_g_dl",
+    "hb": "hemoglobina_g_dl", "hb_g_dl": "hemoglobina_g_dl", "hgb": "hemoglobina_g_dl",
+    "creatinina_mg_dl": "creatinina_mg_dl", "creatinina": "creatinina_mg_dl",
+    "tfg": "tfg", "tasa de filtracion glomerular": "tfg",
+    "otra": "otra",
 }
 
 def _a_numero(v):
@@ -422,6 +443,9 @@ def _normalizar_valor(ruta, v):
         return _a_numero(v)
     if ruta in CAMPOS_BOOL or ruta.endswith((".presente", ".dolor", ".hinchazon_referida", ".sinovitis_objetiva", ".actual", ".exfumador")):
         return _a_bool(v)
+    if ruta == "laboratorio.prueba" and v is not None:
+        s = re.sub(r"\s+", " ", _sin_tildes(str(v)).strip().lower())
+        return PRUEBAS_LAB.get(s, "otra")
     if ruta == "demografia.sexo" and v is not None:
         s = _sin_tildes(str(v)).strip().lower()
         return "F" if s.startswith(("f", "mujer")) else "M" if s.startswith(("m", "hombre", "varon")) else None
@@ -435,7 +459,7 @@ def _normalizar_valor(ruta, v):
         "sintomas.ojo_rojo.temporalidad", "sintomas.diarrea.temporalidad",
         "sintomas.fatiga.temporalidad", "antecedentes.enfermedades.estado",
         "antecedentes.exposiciones.temporalidad", "medicacion.estado",
-        "impresion.certeza", "medicacion.via",
+        "medicacion.via",
     } and v is not None:
         s = _sin_tildes(str(v)).strip().lower()
         opciones = {
@@ -470,11 +494,6 @@ def _normalizar_valor(ruta, v):
             "medicacion.estado": {
                 "actual": "actual", "vigente": "actual", "previo": "previa",
                 "previa": "previa", "suspendido": "suspendida", "suspendida": "suspendida",
-            },
-            "impresion.certeza": {
-                "confirmada": "confirmada", "confirmado": "confirmada",
-                "sospechada": "sospechada", "sospechado": "sospechada",
-                "posible": "posible", "descartada": "descartada", "descartado": "descartada",
             },
             "medicacion.via": {
                 "oral": "oral", "via oral": "oral", "por via oral": "oral",
@@ -561,11 +580,7 @@ def ajustar_a_esquema(data, plantilla=None, ruta=""):
                 salida[clave] = [x for x in (_normalizar_valor(r, x) for x in valor) if x not in (None, "")]
         else:
             salida[clave] = _normalizar_valor(r, valor)
-    if ruta == "laboratorio":
-        for clave, valor in data.items():
-            if clave not in salida:
-                salida[_clave_normalizada(clave)] = _normalizar_valor("", valor)
-    elif ruta == "antecedentes":
+    if ruta == "antecedentes":
         negaciones = []
         for clave, campos_texto in {
             "enfermedades": ("nombre", "observaciones"),
@@ -596,20 +611,16 @@ def ajustar_a_esquema(data, plantilla=None, ruta=""):
                 if negacion not in nota:
                     nota = f"{nota.rstrip()} {negacion}".strip()
             salida["observaciones"] = nota or None
-    elif ruta == "plan":
-        estudios, derivaciones = [], list(salida["derivaciones"])
-        for estudio in salida["estudios"]:
-            match = re.search(r"valoraci[oó]n(?:\s+\w+){0,2}\s+por\s+(.+)", estudio, re.I)
-            if match:
-                especialista = re.split(r"\s+para\b|[,;.]", match.group(1), maxsplit=1, flags=re.I)[0].strip()
-                if especialista and _sin_tildes(especialista.lower()) not in {
-                    _sin_tildes(d.lower()) for d in derivaciones
-                }:
-                    derivaciones.append(especialista)
+    elif ruta == "sintomas":
+        positivos, negaciones = [], []
+        for item in salida["otros"]: 
+            if item.get("presente") is False:
+                negaciones.append(item.get("observaciones") or f"Niega {item.get('sintoma')}")
             else:
-                estudios.append(estudio)
-        salida["estudios"] = estudios
-        salida["derivaciones"] = derivaciones
+                positivos.append(item)
+        salida["otros"] = positivos
+        if negaciones:
+            salida["observaciones"] = " ".join(filter(None, [salida["observaciones"], *negaciones]))
     elif ruta == "":
         contexto = " ".join(
             [salida["evolucion"].get("observaciones") or ""]

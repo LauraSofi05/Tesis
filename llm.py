@@ -76,7 +76,7 @@ class NvidiaProvider:
             model=self.model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
             temperature=0.0,
-            max_tokens=4000,
+            max_tokens=8192,
         )
         try:
             try:
@@ -151,7 +151,7 @@ ESQUEMA_PROMPT = """{
   "motivo": str|null,
   "evolucion": {"duracion_semanas": number|null, "inicio": "agudo"|"subagudo"|"insidioso"|null, "curso": "episodico"|"intermitente"|"persistente"|"progresivo"|null, "rigidez_matutina_min": int|null,"rigidez_despues_del_reposo": bool|null, "observaciones": str|null},
   "articulaciones": [{"sitio": "MCF"|"IFP"|"IFD"|"MTF"|"muñeca"|"codo"|"hombro"|"cadera"|"rodilla"|"tobillo"|"columna cervical"|"columna lumbar"|"sacroiliaca"|"temporomandibular"|"mano"|"pie"|str, "dedo": int|null, "lado": "izq"|"der"|"bilateral"|null, "dolor": bool|null, "dolor_temporalidad": "actual"|"episodica"|"previa"|null, "hinchazon_referida": bool|null, "sinovitis_objetiva": bool|null, "limitacion_movimiento": bool|null, "observaciones": str|null}],
-  "sintomas": {"fiebre": {"presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}, "ojo_rojo": {"presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}, "diarrea": {"presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}, "fatiga": {"presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}, "otros": [{"sintoma": str, "presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}]},
+  "sintomas": {"fiebre": {"presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}, "ojo_rojo": {"presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}, "diarrea": {"presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}, "fatiga": {"presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}, "otros": [{"sintoma": str, "presente": bool|null, "temporalidad": "actual"|"episodica"|"previa"|null, "observaciones": str|null}], "observaciones": str|null},
   "antecedentes": {"enfermedades": [{"nombre": str, "estado": "activa"|"previa"|"resuelta"|null, "observaciones": str|null}], "familiares": [{"parentesco": str|null, "enfermedad": str, "observaciones": str|null}], "gineco": str|null, "toxicos": {"tabaco": {"actual": bool|null, "exfumador": bool|null, "sin_tabaco_desde_anios": number|null, "tiempo_fumando_anios": number|null, "observaciones": str|null}, "alcohol": {"actual": bool|null, "frecuencia": str|null, "observaciones": str|null}, "otras_sustancias": [{"nombre": str, "actual": bool|null, "observaciones": str|null}]}, "alergias": [{"sustancia": str, "reaccion": str|null, "observaciones": str|null}], "cirugias": [{"procedimiento": str, "hace_anios": number|null, "observaciones": str|null}], "exposiciones": [{"agente": str, "duracion_anios": number|null, "temporalidad": "actual"|"previa"|"episodica"|null, "observaciones": str|null}], "observaciones": str|null},
   "medicacion": [{"farmaco": str, "via": "oral"|"topica"|"subcutanea"|"intramuscular"|"intravenosa"|null, "dosis_mg": number|null, "frecuencia": str|null, "estado": "actual"|"previa"|"suspendida"|null, "observaciones": str|null}],
   "signos": {"pa_sis": int|null, "pa_dia": int|null, "fc": int|null, "peso_kg": number|null, "talla_cm": number|null, "observaciones": str|null},
@@ -163,36 +163,38 @@ REGLAS_NORMALIZACION = """REGLAS DE NORMALIZACIÓN:
 1. NO inventes datos. Si un dato no aparece, usa null (o [] en listas). Nunca asumas valores "normales".
 2. NO confundas ausencia de mención con negación. Si un dato no se menciona, usa null.
 3. Las listas (enfermedades, familiares, alergias, cirugías, exposiciones) contienen SOLO hallazgos positivos.Frases como "niega cirugías", "sin alergias conocidas", "no refiere antecedentes familiares" van textualmente en "antecedentes.observaciones".
-4. Conserva temporalidad en síntomas, articulaciones y tratamientos: actual, episódica, previa, suspendida o planificada según el campo.
+4. El campo "sintomas.otros" solo contiene sintomas presentes (presente=true). Si un síntoma no se menciona, no lo agregues.
+   Si un síntoma  se niega (ej.: "niega pérdida de peso", "sin rash", "no refiere úlceras orales") copia la frase textualmente en "sintomas.observaciones". 
+5. Conserva temporalidad en síntomas, articulaciones y tratamientos: actual, episódica, previa, suspendida o planificada según el campo.
    Añade "observaciones" con matices textuales importantes. Separa uso actual de antecedentes; no infieras duraciones.
    Si el dolor ocurre durante crisis recurrentes y la persona está fuera de crisis, usa "dolor_temporalidad": "episodica", no "actual".
    Para tabaco, "actual" es consumo vigente; si dejó de fumar, marca "exfumador" y convierte tiempo desde el cese a años solo si consta.
    En medicamentos distingue actuales, previos y suspendidos.
-5. Usa un sitio articular base (MCF, IFP, IFD, MTF, muñeca, etc.) y llena "dedo" solo si el número se especifica.
+6. Usa un sitio articular base (MCF, IFP, IFD, MTF, muñeca, etc.) y llena "dedo" solo si el número se especifica.
    Nunca conviertas "MCF de la mano" en MCF1..MCF5. Crea una entrada por sitio/lado; conserva lado bilateral cuando aplique.
    "sinovitis_objetiva" describe el examen físico/imágenes; "hinchazon_referida" describe lo que cuenta el paciente.
 "LIMPIEZA DE TEXTO"
-6. Corrige ortografía, tildes, palabras incompletas, mal escritas o partidas por el OCR
+7. Corrige ortografía, tildes, palabras incompletas, mal escritas o partidas por el OCR
    (ej.: "artritris"->"artritis", "metotrexto"->"metotrexato", "inflamacon"->"inflamación", "rodila"->"rodilla").
-7. Normaliza fármacos a nombres genéricos en minúscula (ej.: "Dolex"->"acetaminofén", "MTX"->"metotrexato").
-8. Ignora y NO copies ninguno de los marcadores de anonimización como [NOMBRE], [DOCUMENTO], [ID_NUM], [TELEFONO], [DIRECCION]. ni cualquier otro patrón [MAYÚSCULAS].
+8. Normaliza fármacos a nombres genéricos en minúscula (ej.: "Dolex"->"acetaminofén", "MTX"->"metotrexato").
+9. Ignora y NO copies ninguno de los marcadores de anonimización como [NOMBRE], [DOCUMENTO], [ID_NUM], [TELEFONO], [DIRECCION]. ni cualquier otro patrón [MAYÚSCULAS].
 "UNIFICACIÓN DE CAMPOS"
-9. Unifica campos con nombres distintos que significan lo mismo (ej.: "genero"/"sexo"/"sex" -> sexo; "ciudad"/"municipio"/"procedencia" -> municipio;
+10. Unifica campos con nombres distintos que significan lo mismo (ej.: "genero"/"sexo"/"sex" -> sexo; "ciudad"/"municipio"/"procedencia" -> municipio;
   "eritrosedimentación"/"VSG"/"ESR" -> vsg_mm_h; "proteína C reactiva"/"PCR"/"CRP" -> pcr;
    "factor reumatoide"/"FR"/"RA test" -> fr; "anticuerpos anti péptido citrulinado"/"ACPA"/"anti-CCP" -> anti_ccp_u_ml).
-10.  Sexo: normaliza a "M" o "F". Si dice "masculino"/"femenino"/"hombre"/"mujer", convierte. Si es ambiguo o no consta, null.
-11. Ruralidad: "rural" si vive en vereda/finca/corregimiento o trabaja en el campo, "urbano" si barrio/ciudad; si no hay pista, null.
+11.  Sexo: normaliza a "M" o "F". Si dice "masculino"/"femenino"/"hombre"/"mujer", convierte. Si es ambiguo o no consta, null.
+12. Ruralidad: "rural" si vive en vereda/finca/corregimiento o trabaja en el campo, "urbano" si barrio/ciudad; si no hay pista, null.
 "EXPANSIÓN DE ABREVIATURAS Y SIGLAS"
-12. Expande abreviaturas y siglas  clínicas SIEMPRE analizando el contexto inmediato (ej.: "MCF"->"metacarpofalángica", "IFP"->"interfalángica proximal", "IFD"->"interfalángica distal", "MTF"->"metatarsofalángica"). Si no reconoces una abreviatura dejala tal cual. 
-13. Formato de expansión en el texto: "Término Completo (ABR)".Apariciones subsecuentes: puedes dejar "MCF" si ya se definió.
+13. Expande abreviaturas y siglas  clínicas SIEMPRE analizando el contexto inmediato (ej.: "MCF"->"metacarpofalángica", "IFP"->"interfalángica proximal", "IFD"->"interfalángica distal", "MTF"->"metatarsofalángica"). Si no reconoces una abreviatura dejala tal cual. 
+14. Formato de expansión en el texto: "Término Completo (ABR)".Apariciones subsecuentes: puedes dejar "MCF" si ya se definió.
 "CONVERSIÓN DE UNIDADES Y FORMATO"
-14. Unidades: convierte duración clínica a SEMANAS (días/7, meses*4.3, años*52); rigidez matutina a MINUTOS (1 hora = 60);
+15. Unidades: convierte duración clínica a SEMANAS (días/7, meses*4.3, años*52); rigidez matutina a MINUTOS (1 hora = 60);
    dosis a mg (1 g = 1000 mg); control a semanas.
    Números con coma decimal -> punto (6,7 -> 6.7). Los valores numéricos van SIN unidades.
-15. Booleanos: "sí/refiere/presenta/positivo" -> true; "niega/no/ausente" -> false; no mencionado -> null.
+16. Booleanos: "sí/refiere/presenta/positivo" -> true; "niega/no/ausente" -> false; no mencionado -> null.
 "FORMATOS DE RESPUESTA"
-16. Responde ÚNICAMENTE con un objeto JSON válido, sin bloques Markdown ni texto adicional, con exactamente las llaves definidas en el esquema de salida.
-
+17. Responde ÚNICAMENTE con un objeto JSON válido, sin bloques Markdown ni texto adicional, con exactamente las llaves definidas en el esquema de salida.
+18. "texto_normalizado": normaliza la nota completa aplicando las reglas 6–14 (ortografía corregida, fármacos genéricos, abreviaturas expandidas, unidades convertidas, sin marcadores [MAYÚSCULAS]). 
 """
 
 def construir_prompt(contenido, tipo):
