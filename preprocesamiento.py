@@ -276,7 +276,7 @@ PLANTILLA = {
     "id": None,
     "demografia": {"edad": None, "sexo": None, "ocupacion": None, "ruralidad": None, "municipio": None},
     "motivo": None,
-    "evolucion": {"semanas": None, "inicio": None, "curso": None,
+    "evolucion": {"duracion_semanas": None, "inicio": None, "curso": None,
                   "rigidez_matutina_min": None, "observaciones": None},
     "articulaciones": [],
     "sintomas": {
@@ -318,15 +318,14 @@ PLANTILLA_ITEMS = {
 }
 
 CAMPOS_NUMERICOS = {
-    "demografia.edad", "evolucion.semanas", "evolucion.rigidez_matutina_min",
+    "demografia.edad", "evolucion.duracion_semanas", "evolucion.rigidez_matutina_min",
     "articulaciones.dedo", "antecedentes.toxicos.tabaco.sin_tabaco_desde_anios",
     "antecedentes.toxicos.tabaco.tiempo_fumando_anios", "antecedentes.cirugias.hace_anios",
     "antecedentes.exposiciones.duracion_anios",
     "signos.pa_sis", "signos.pa_dia", "signos.fc", "signos.peso_kg", "signos.talla_cm",
     "laboratorio.vsg_mm_h", "laboratorio.anti_ccp_u_ml", "laboratorio.hb_g_dl",
-    "laboratorio.creatinina_mg_dl", "laboratorio.tfg", 
+    "laboratorio.creatinina_mg_dl", "laboratorio.tfg",
     "medicacion.dosis_mg",
-  
 }
 
 CAMPOS_BOOL = {
