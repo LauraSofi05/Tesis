@@ -9,7 +9,7 @@ import os
 import re
 import unicodedata
 from copy import deepcopy
-from datetime import date, datetime
+from datetime import datetime
 from difflib import SequenceMatcher
 
 DEBUG = os.getenv("DEBUG", "false").strip().lower() in {"1", "true", "yes", "on"}
@@ -34,6 +34,22 @@ PALABRAS_NO_NOMBRE = {
     "femenina", "femenino", "masculina", "masculino", "mujer", "hombre", "refiere", "presenta",
     "consulta", "control", "ingreso", "motivo", "edad", "sexo", "genero", "ocupacion",
     "telefono", "direccion", "eps", "regimen", "ninguno", "ninguna", "no", "registra",
+}
+
+# Vocabulario clínico/anatómico (sin tildes, minúsculas) 
+PALABRAS_CLINICAS = {
+    "dolor", "dolores", "doloroso", "dolorosa", "rigidez", "rigido", "rigida",
+    "inflamacion", "inflamado", "inflamada", "hinchazon", "edema", "calor", "rubor",
+    "sinovitis", "artritis", "artralgia", "artralgias", "artrosis", "tendinitis",
+    "fiebre", "fatiga", "cansancio", "malestar", "debilidad", "astenia", "adinamia",
+    "mano", "manos", "muneca", "munecas", "dedo", "dedos", "codo", "codos", "hombro",
+    "hombros", "rodilla", "rodillas", "tobillo", "tobillos", "cadera", "caderas",
+    "pie", "pies", "columna", "cuello", "espalda", "brazo", "brazos", "pierna", "piernas",
+    "ojo", "ojos", "boca", "piel", "sangre", "orina", "marcha", "carne", "nodulo",
+    "nodulos", "deformidad", "deformidades", "presion", "peso", "talla", "pulso",
+    "rosado", "rosada", "rosacea", "lupus", "gota", "ulcera", "ulceras", "eritema",
+    "cronico", "cronica", "agudo", "aguda", "matutina", "matutino", "manana", "noche",
+    "bilateral", "simetrico", "simetrica", "derecha", "derecho", "izquierda", "izquierdo",
 }
 
 _TOKEN_NOMBRE = r"[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñü]+"
@@ -97,13 +113,24 @@ class Anonimizador:
     def _reemplazar_nombres(self, texto):
         # Los más largos primero para no dejar fragmentos
         for tok in sorted(self.nombres, key=len, reverse=True):
-            texto = re.sub(rf"(?i)(?<![\w]){_regex_insensible_tildes(tok)}(?![\w])", "[NOMBRE]", texto)
+            patron = rf"(?<![\w]){_regex_insensible_tildes(tok)}(?![\w])"
+            if _sin_tildes(tok.lower()) in PALABRAS_CLINICAS:
+                # Nombre que también es palabra clínica ("Dolores"): solo se reemplaza
+                # cuando va con mayúscula inicial; "refiere dolores" se conserva.
+                texto = re.sub(patron, lambda m: "[NOMBRE]" if m.group()[0].isupper() else m.group(), texto,
+                               flags=re.IGNORECASE)
+            else:
+                texto = re.sub(patron, "[NOMBRE]", texto, flags=re.IGNORECASE)
         # Variantes mal leídas por el OCR ("LEDY" por "LEIDY"): similitud >= 0.8
         claves = {_sin_tildes(n.lower()) for n in self.nombres if len(n) >= 4}
 
         def _difuso(m):
+            # Solo palabras con mayúscula inicial (así aparecen los nombres) y que
+            # no sean vocabulario clínico: evita borrar "marcha" por "Marta".
+            if not m.group()[0].isupper():
+                return m.group()
             tok = _sin_tildes(m.group().lower())
-            if tok in PALABRAS_NO_NOMBRE:
+            if tok in PALABRAS_NO_NOMBRE or tok in PALABRAS_CLINICAS:
                 return m.group()
             for n in claves:
                 if tok[0] == n[0] and abs(len(tok) - len(n)) <= 1 and \
@@ -135,11 +162,15 @@ class Anonimizador:
         # Correos
         t = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[EMAIL]", t)
 
-        # Fecha de nacimiento (se conserva la edad, que viene aparte)
+        # Fecha de nacimiento (se conserva la edad, que viene aparte):
+        # "Fecha de nacimiento: 12/03/1985", "F. Nac 1985-03-12", "Nacido el 12 de marzo de 1985"
         t = re.sub(
-            r"(?i)(fecha\s+de\s+nacimiento|f\.?\s*(?:de\s*)?nac(?:imiento)?\.?)\s*[:\-]?\s*"
-            r"\d{1,4}[/\-.]\d{1,2}[/\-.]\d{1,4}",
-            r"\1: [FECHA_NAC]", t,
+            r"(?i)\b(fecha\s+(?:de\s+)?nacimiento|f\.?\s*(?:de\s*)?nac(?:imiento)?\.?|"
+            r"nacid[oa](?:\s+el)?|naci[óo](?:\s+el)?)"
+            r"\s*[:\-]?\s*"
+            r"(?:\d{1,4}[/\-.]\d{1,2}[/\-.]\d{1,4}|"
+            r"\d{1,2}\s+(?:de\s+)?[a-záéíóú]+\.?\s+(?:de\s+|del\s+)?\d{2,4})",
+            "[FECHA_NAC]", t,
         )
 
         # Documentos de identidad con etiqueta
@@ -198,7 +229,7 @@ _CLAVES_SENSIBLES = re.compile(
     r"(^|_)(cedula|cc|documento|num_doc|numero_documento|identificacion|dni|pasaporte|"
     r"telefono|tel|celular|movil|whatsapp|email|correo|mail|direccion|domicilio|"
     r"historia_clinica|hc|nhc|num_historia|ingreso|admision|fecha_nacimiento|fecha_nac|"
-    r"nacimiento)($|_)"
+    r"f_nac|fnac|nacimiento|birth_date|birthdate|dob)($|_)"
 )
 
 _CLAVES_NO_SENSIBLES = re.compile(r"farmaco|medicamento|droga|examen|estudio|laboratorio|diagnostico")
@@ -206,16 +237,6 @@ _CLAVES_NO_SENSIBLES = re.compile(r"farmaco|medicamento|droga|examen|estudio|lab
 def _clave_normalizada(k):
     k = re.sub(r"([a-z])([A-Z])", r"\1_\2", _sin_tildes(str(k)))  # camelCase -> camel_Case
     return re.sub(r"[^a-z0-9]+", "_", k.lower()).strip("_")
-
-def _calcular_edad(fecha_txt):
-    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%Y/%m/%d", "%d.%m.%Y"):
-        try:
-            nac = datetime.strptime(str(fecha_txt).strip()[:10], fmt).date()
-            hoy = date.today()
-            return hoy.year - nac.year - ((hoy.month, hoy.day) < (nac.month, nac.day))
-        except ValueError:
-            continue
-    return None
 
 def anonimizar_json(obj, anon, hallazgos):
     """Elimina llaves identificables (guardando sus valores para buscarlos en
@@ -230,10 +251,6 @@ def anonimizar_json(obj, anon, hallazgos):
                         anon.agregar_nombre(n)
                     continue
                 if _CLAVES_SENSIBLES.search(kn):
-                    if "nac" in kn and isinstance(v, str):
-                        edad = _calcular_edad(v)
-                        if edad is not None:
-                            hallazgos["edad_calculada"] = edad
                     if kn in {"cedula", "cc", "documento", "numero_documento", "identificacion", "num_doc"}:
                         hallazgos["documento"] = str(v)
                     continue
@@ -256,11 +273,17 @@ def anonimizar_strings(obj, anon):
 
 def generar_id(semilla):
     """Crea un ID seudónimo; no conserva el identificador del archivo de origen."""
-    salt = os.getenv("ANON_SALT", "")
-    if not salt:
-        print("Advertencia: ANON_SALT no está definido; configure un secreto en .env.")
+    salt = os.getenv("ANON_SALT", "").strip()
+    if not salt or salt.upper().startswith("CAMBIA_ESTO"):
+        # Sin secreto, el ID se puede revertir probando todas las cédulas posibles.
+        raise RuntimeError(
+            "ANON_SALT no está definido (o conserva el valor de ejemplo). "
+            "Configure un secreto largo y aleatorio en .env, p. ej. con: openssl rand -hex 32"
+        )
     digest = hmac.new(salt.encode(), str(semilla).encode(), hashlib.sha256).hexdigest()
-    return f"S{int(digest[:12], 16) % 1_000_000:06d}"
+    # 12 caracteres hex = 48 bits (~2,8 × 10^14 valores): con 100.000 pacientes la
+    # probabilidad de que dos compartan ID es ~0,002 %. Antes eran 10^6 valores (~40 % con 1.000).
+    return f"S{digest[:12].upper()}"
 
 
 def normalizar_etiqueta(valor):
@@ -381,6 +404,20 @@ def _a_dosis_mg(v):
         cantidad /= 1000
     return int(cantidad) if cantidad.is_integer() else round(cantidad, 3)
 
+_NUMERO_PURO = re.compile(r"\s*-?\d+(?:[.,]\d+)?\s*")
+
+
+def _a_valor_lab(v):
+    """Número si el valor es un número puro ("6,7" -> 6.7); si no ("positivo 1:80",
+    "<5", "negativo"), conserva el texto para no perder el título ni el resultado."""
+    if v is None or isinstance(v, (bool, int, float)):
+        return _a_numero(v)
+    s = re.sub(r"\s+", " ", str(v)).strip()
+    if not s or _sin_tildes(s.lower()) in {"null", "none", "n/a", "na", "sin dato", "no reporta"}:
+        return None
+    return _a_numero(s) if _NUMERO_PURO.fullmatch(s) else s
+
+
 def _a_bool(v):
     if v is None or isinstance(v, bool):
         return v
@@ -439,6 +476,8 @@ def _normalizar_valor(ruta, v):
     if ruta in {"medicacion.dosis_mg", "plan.medicamentos.dosis_mg",
                 "plan.medicamentos.dosis_maxima_diaria_mg"}:
         return _a_dosis_mg(v)
+    if ruta == "laboratorio.valor":
+        return _a_valor_lab(v)
     if ruta in CAMPOS_NUMERICOS:
         return _a_numero(v)
     if ruta in CAMPOS_BOOL or ruta.endswith((".presente", ".dolor", ".hinchazon_referida", ".sinovitis_objetiva", ".actual", ".exfumador")):
@@ -659,17 +698,15 @@ class PreprocesadorClinico:
         elif fuente == "json":
             entrada_llm = deepcopy(contenido)
             etiqueta = None
-            # Extraer hallazgos para texto_original ANTES de anonimizar
-            texto_original = None
             if isinstance(entrada_llm, dict):
                 etiqueta = normalizar_etiqueta(entrada_llm.get("etiqueta"))
-                # Guardar hallazgos como texto_original (solo esta sección)
-                if "hallazgos" in entrada_llm and isinstance(entrada_llm["hallazgos"], str):
-                    texto_original = entrada_llm["hallazgos"]
                 # Son campos de supervisión: no deben filtrarse al prompt.
                 for clave in list(entrada_llm):
+                    # "_meta"/"meta": metadatos de generación de los casos sintéticos
+                    # (sospecha_medico, patron...), que pueden delatar el diagnóstico.
                     if _clave_normalizada(clave) in {
-                        "etiqueta", "label", "clase", "diagnostico_especifico",
+                        "etiqueta", "label", "clase", "diagnostico_especifico", "analisis",
+                        "meta",
                     }:
                         entrada_llm.pop(clave)
             limpio = anonimizar_json(entrada_llm, anon, hallazgos)
@@ -679,13 +716,17 @@ class PreprocesadorClinico:
                 limpio.pop("texto_original", None)
 
             contenido_llm = json.dumps(limpio, ensure_ascii=False, indent=2)
-            # Si no hay hallazgos, fallback al JSON anonimizado (pero ya no usamos texto_original del input)
+            # texto_original = sección "hallazgos" YA anonimizada; si no existe,
+            # se usa el JSON anonimizado completo.
+            texto_original = limpio.get("hallazgos") if isinstance(limpio, dict) else None
             if not isinstance(texto_original, str) or not texto_original.strip():
                 texto_original = json.dumps(limpio, ensure_ascii=False)
 
+            # Semilla del ID: el documento (mismo paciente -> mismo ID) o, si no hay,
+            # el registro completo. No se usan los nombres: dos pacientes pueden
+            # llamarse igual y una llave mal detectada daba el mismo ID a muchos.
             semilla = (
                 hallazgos.get("documento")
-                or " ".join(sorted(anon.nombres))
                 or json.dumps(contenido, sort_keys=True, ensure_ascii=False)
             )
         else:
@@ -702,6 +743,9 @@ class PreprocesadorClinico:
                 "registro": registro.get("registro", 0),
             },
             "hallazgos": hallazgos,
+            # Nombres detectados al anonimizar la entrada; solo se usan en memoria
+            # para volver a anonimizar la respuesta del LLM (no se guardan).
+            "nombres_detectados": sorted(anon.nombres),
         }
 
     def estructurar(self, registro):
@@ -714,10 +758,9 @@ class PreprocesadorClinico:
             return None
 
         salida = ajustar_a_esquema(data)
-        salida = anonimizar_strings(salida, Anonimizador())
-        edad = registro["hallazgos"].get("edad_calculada")
-        if salida["demografia"]["edad"] is None and edad is not None:
-            salida["demografia"]["edad"] = edad
+        salida = anonimizar_strings(
+            salida, Anonimizador(registro.get("nombres_detectados"))
+        )
 
         salida["id"] = registro["id"]
         salida["texto_original"] = registro["texto_original"]

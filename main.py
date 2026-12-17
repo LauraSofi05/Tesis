@@ -12,7 +12,7 @@ load_dotenv(BASE_DIR / ".env")
 load_dotenv()
 
 from extraccion import ProcesadorJSON, ProcesadorOCR
-from llm import ExtractorClinicoLLM, build_provider
+from llm import DesconexionLLM, ExtractorClinicoLLM, build_provider
 from preprocesamiento import PreprocesadorClinico
 
 DEFAULT_SALIDA = BASE_DIR / "datos_clinicos" / "salida"
@@ -50,30 +50,32 @@ class PipelineHistoriasClinicas:
         guardados = []
         resultados = []
         self.historias_ultimo_archivo = 0
-        for fuente in registros:
-            registro = self.preprocesador.preparar(fuente)
-            if self.solo_texto:
-                destino = self.salida / f"{registro['id']}_anonimizado.txt"
-                destino.write_text(registro["contenido_llm"], encoding="utf-8")
+        try:
+            for fuente in registros:
+                registro = self.preprocesador.preparar(fuente)
+                if self.solo_texto:
+                    destino = self.salida / f"{registro['id']}_anonimizado.txt"
+                    destino.write_text(registro["contenido_llm"], encoding="utf-8")
+                    guardados.append(destino)
+                    self.historias_ultimo_archivo += 1
+                    self.historias_procesadas += 1
+                else:
+                    salida = self.preprocesador.estructurar(registro)
+                    if salida is None:
+                        print(f"No se pudo estructurar {path.name} (registro {registro['meta']['registro']}).")
+                        continue
+                    resultados.append(salida)
+                    self.historias_ultimo_archivo += 1
+        finally:
+            # lo ya procesado se guarda en vez de perderse.
+            if resultados:
+                destino = self.salida / f"{path.stem}_out.json"
+                contenido = resultados[0] if len(resultados) == 1 else resultados
+                destino.write_text(json.dumps(contenido, ensure_ascii=False, indent=2), encoding="utf-8")
                 guardados.append(destino)
-                self.historias_ultimo_archivo += 1
-                self.historias_procesadas += 1
-            else:
-                salida = self.preprocesador.estructurar(registro)
-                if salida is None:
-                    print(f"No se pudo estructurar {path.name} (registro {registro['meta']['registro']}).")
-                    continue
-                resultados.append(salida)
-                self.historias_ultimo_archivo += 1
-
-        if resultados:
-            destino = self.salida / f"{path.stem}_out.json"
-            contenido = resultados[0] if len(resultados) == 1 else resultados
-            destino.write_text(json.dumps(contenido, ensure_ascii=False, indent=2), encoding="utf-8")
-            guardados.append(destino)
-            self.historias_procesadas += len(resultados)
-        for destino in guardados:
-            print(f"Guardado: {destino}")
+                self.historias_procesadas += len(resultados)
+            for destino in guardados:
+                print(f"Guardado: {destino}")
         return guardados
 
 
@@ -104,6 +106,11 @@ def main():
     for archivo in archivos:
         try:
             pipeline.procesar(archivo)
+        except DesconexionLLM as error:
+            print(f"\n{error}\nLote detenido en {archivo.name} "
+                  f"({pipeline.historias_ultimo_archivo} historia(s) de ese archivo guardadas). "
+                  "Revise el proveedor y vuelva a ejecutar desde ese archivo.", file=sys.stderr)
+            break
         except Exception as error:
             print(f"Error procesando {archivo.name}: {error}", file=sys.stderr)
     print(f"\n{pipeline.historias_procesadas} historia(s) procesada(s) -> {args.salida}")

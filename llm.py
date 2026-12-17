@@ -3,10 +3,56 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 
 import requests
 
 DEBUG = os.getenv("DEBUG", "false").strip().lower() in {"1", "true", "yes", "on"}
+
+REINTENTOS_RED = int(os.getenv("LLM_REINTENTOS_RED", "6"))
+TIMEOUT_LECTURA = float(os.getenv("LLM_TIMEOUT", "900"))
+ESPERA_MAXIMA = 60
+
+
+class DesconexionLLM(RuntimeError):
+    """El proveedor no respondió tras agotar los reintentos de reconexión."""
+def _es_error_de_conexion(error):
+    if isinstance(error, (requests.exceptions.ConnectionError, requests.exceptions.Timeout)):
+        return True
+    try:
+        import openai
+    except ImportError:
+        return False
+    return isinstance(error, (openai.APIConnectionError, openai.RateLimitError, openai.InternalServerError))
+
+
+def llamar_con_reconexion(llamada, nombre, intentos=REINTENTOS_RED, espera_base=2):
+    """Ejecuta llamada() y la repite (2, 4, 8, 16, 32 s...) si el proveedor se desconecta, no responde a tiempo, o devuelve HTTP 429/5xx.
+    """
+    motivo = "sin respuesta"
+    for intento in range(1, intentos + 1):
+        espera = espera_base * 2 ** (intento - 1)
+        try:
+            resultado = llamada()
+        except Exception as error:
+            if not _es_error_de_conexion(error):
+                raise
+            motivo = type(error).__name__
+        else:
+            codigo = getattr(resultado, "status_code", None)
+            if not isinstance(resultado, requests.Response) or (codigo != 429 and codigo < 500):
+                return resultado
+            motivo = f"HTTP {codigo}"
+            try:
+                espera = float(resultado.headers.get("Retry-After", espera))
+            except ValueError:
+                pass
+        if intento == intentos:
+            break
+        espera = min(espera, ESPERA_MAXIMA)
+        print(f"{nombre}: conexión perdida ({motivo}); reintento {intento}/{intentos - 1} en {espera:.0f}s...")
+        time.sleep(espera)
+    raise DesconexionLLM(f"{nombre} no respondió tras {intentos} intentos ({motivo}).")
 
 
 class OllamaProvider:
@@ -30,7 +76,7 @@ class OllamaProvider:
     def send(self, system, user):
         print(f"Enviando a Ollama ({self.model})...")
         try:
-            r = requests.post(
+            r = llamar_con_reconexion(lambda: requests.post(
                 self.host,
                 json={
                     "model": self.model,
@@ -43,8 +89,8 @@ class OllamaProvider:
                     "think": self.think,
                     "options": {"num_predict": 4000, "num_ctx": 8192, "temperature": 0.0, "top_p": 0.8},
                 },
-                timeout=None,
-            )
+                timeout=(10, TIMEOUT_LECTURA),
+            ), f"Ollama ({self.host})")
             if r.status_code == 200:
                 cuerpo = r.json()
                 mensaje = cuerpo.get("message") or {}
@@ -53,8 +99,8 @@ class OllamaProvider:
                     print("Ollama solo devolvió razonamiento; no generó contenido de respuesta.")
                 return respuesta
             print(f"Error HTTP {r.status_code}: {r.text[:300]}")
-        except requests.exceptions.ConnectionError:
-            print(f"No se puede conectar a Ollama en {self.host}")
+        except DesconexionLLM:
+            raise
         except Exception as e:
             print(f"Error: {e}")
         return None
@@ -68,9 +114,13 @@ class NvidiaProvider:
             raise RuntimeError("Falta NVIDIA_API_KEY en el .env")
         self.base_url = (base_url or os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")).strip()
         self.model = (model or os.getenv("LLM_MODEL") or "meta/llama-3.1-70b-instruct").strip()
-        self.client = OpenAI(api_key=self.api_key, base_url=self.base_url)
+        # Reintentos propios del SDK desactivados: los maneja llamar_con_reconexion.
+        self.client = OpenAI(api_key=self.api_key, base_url=self.base_url,
+                             max_retries=0, timeout=TIMEOUT_LECTURA)
 
     def send(self, system, user):
+        import openai
+
         print(f"Enviando a NVIDIA NIM ({self.model})...")
         kwargs = dict(
             model=self.model,
@@ -78,12 +128,18 @@ class NvidiaProvider:
             temperature=0.0,
             max_tokens=8192,
         )
-        try:
+
+        def llamada():
             try:
-                resp = self.client.chat.completions.create(response_format={"type": "json_object"}, **kwargs)
-            except Exception:
-                resp = self.client.chat.completions.create(**kwargs)  # modelo sin modo JSON
+                return self.client.chat.completions.create(response_format={"type": "json_object"}, **kwargs)
+            except (openai.BadRequestError, openai.UnprocessableEntityError):
+                return self.client.chat.completions.create(**kwargs)  # modelo sin modo JSON
+
+        try:
+            resp = llamar_con_reconexion(llamada, "NVIDIA NIM")
             return resp.choices[0].message.content
+        except DesconexionLLM:
+            raise
         except Exception as e:
             print(f"Error: {e}")
             return None
@@ -110,15 +166,15 @@ class GeminiProvider:
                     "responseMimeType": "application/json",
                 },
             }
-            r = requests.post(
+            r = llamar_con_reconexion(lambda: requests.post(
                 self.base_url,
                 headers={
                     "Content-Type": "application/json",
                     "X-goog-api-key": str(self.api_key),
                 },
                 json=payload,
-                timeout=450,
-            )
+                timeout=(10, 450),
+            ), "Gemini")
             if r.status_code == 200:
                 cuerpo = r.json()
                 candidates = cuerpo.get("candidates", [])
@@ -130,8 +186,8 @@ class GeminiProvider:
                 print("Gemini: respuesta vacía o formato inesperado")
                 return None
             print(f"Error HTTP {r.status_code}: {r.text[:300]}")
-        except requests.exceptions.ConnectionError:
-            print(f"No se puede conectar a Gemini API")
+        except DesconexionLLM:
+            raise
         except Exception as e:
             print(f"Error: {e}")
         return None
@@ -155,7 +211,7 @@ ESQUEMA_PROMPT = """{
   "antecedentes": {"enfermedades": [{"nombre": str, "estado": "activa"|"previa"|"resuelta"|null, "observaciones": str|null}], "familiares": [{"parentesco": str|null, "enfermedad": str, "observaciones": str|null}], "gineco": str|null, "toxicos": {"tabaco": {"actual": bool|null, "exfumador": bool|null, "sin_tabaco_desde_anios": number|null, "tiempo_fumando_anios": number|null, "observaciones": str|null}, "alcohol": {"actual": bool|null, "frecuencia": str|null, "observaciones": str|null}, "otras_sustancias": [{"nombre": str, "actual": bool|null, "observaciones": str|null}]}, "alergias": [{"sustancia": str, "reaccion": str|null, "observaciones": str|null}], "cirugias": [{"procedimiento": str, "hace_anios": number|null, "observaciones": str|null}], "exposiciones": [{"agente": str, "duracion_anios": number|null, "temporalidad": "actual"|"previa"|"episodica"|null, "observaciones": str|null}], "observaciones": str|null},
   "medicacion": [{"farmaco": str, "via": "oral"|"topica"|"subcutanea"|"intramuscular"|"intravenosa"|null, "dosis_mg": number|null, "frecuencia": str|null, "estado": "actual"|"previa"|"suspendida"|null, "observaciones": str|null}],
   "signos": {"pa_sis": int|null, "pa_dia": int|null, "fc": int|null, "peso_kg": number|null, "talla_cm": number|null, "observaciones": str|null},
-  "laboratorio": [{"prueba": "vsg_mm_h"|"pcr"|"fr"|"anti_ccp_u_ml"|"hemoglobina_g_dl"|"creatinina_mg_dl"|"tfg"|"otra","nombre_original": str|null, "valor": number|null, "unidades": str|null, "fecha": str|null, "observaciones": str|null}],
+  "laboratorio": [{"prueba": "vsg_mm_h"|"pcr"|"fr"|"anti_ccp_u_ml"|"hemoglobina_g_dl"|"creatinina_mg_dl"|"tfg"|"otra","nombre_original": str|null, "valor": number|string|null, "unidades": str|null, "fecha": str|null, "observaciones": str|null}],
   "texto_normalizado": str
 }"""
 
