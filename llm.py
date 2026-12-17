@@ -250,7 +250,12 @@ REGLAS_NORMALIZACION = """REGLAS DE NORMALIZACIÓN:
 16. Booleanos: "sí/refiere/presenta/positivo" -> true; "niega/no/ausente" -> false; no mencionado -> null.
 "FORMATOS DE RESPUESTA"
 17. Responde ÚNICAMENTE con un objeto JSON válido, sin bloques Markdown ni texto adicional, con exactamente las llaves definidas en el esquema de salida.
-18. "texto_normalizado": normaliza la nota completa aplicando las reglas 6–14 (ortografía corregida, fármacos genéricos, abreviaturas expandidas, unidades convertidas, sin marcadores [MAYÚSCULAS]). 
+18. "texto_normalizado": normaliza la nota completa aplicando las reglas 6–14 (ortografía corregida, fármacos genéricos, abreviaturas expandidas, unidades convertidas, sin marcadores [MAYÚSCULAS]).
+    El texto normalizado debe estar SIN la sección de análisis/impresión diagnóstica ni el plan de tratamiento.
+    NO debe contener:
+    - La impresión diagnóstica del médico ("sospecha de AR", etc.)
+    - El plan (estudios, derivaciones, medicación indicada)
+    - Frases que revelen la conclusión
 """
 
 def construir_prompt(contenido, tipo):
